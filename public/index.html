@@ -2,69 +2,165 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kerala Lottery Information</title>
-<link rel="stylesheet" href="/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#075c3b">
+  <meta name="description" content="Independent Kerala Lottery information portal.">
+  <title>Kerala Lottery Information</title>
+  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 
-<header class="top">
-  <a class="brand" href="/">
-    <span class="logo" id="logo">KL</span>
-    <span>
-      <b id="siteTitle">Kerala Lottery Information</b>
-      <small>Independent Information Portal</small>
-    </span>
-  </a>
-  <nav>
-    <a href="#results">Results</a>
-    <a href="#members">Members</a>
-    <a href="#contact">Contact</a>
-  </nav>
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="/">
+      <img id="siteLogo" src="" alt="Website Logo" hidden>
+      <span id="logoLetter" class="logo-letter">KL</span>
+      <span class="brand-name">
+        <strong id="siteTitle">Kerala Lottery Information</strong>
+        <small>Independent Information Portal</small>
+      </span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+
+    <nav id="mainNav">
+      <a href="#home">Home</a>
+      <a href="#numbers">Lottery Numbers</a>
+      <a href="#ticket">Ticket Check</a>
+      <a href="#results">Winning Results</a>
+      <a href="#members">Members</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
 </header>
 
 <main>
-  <section class="hero">
-    <p class="eyebrow">INDEPENDENT INFORMATION</p>
-    <h1 id="heroTitle">Kerala Lottery Information</h1>
-    <p>Information and updates in one place.</p>
-    <div class="notice" id="notice">
-      Independent information portal. Not an official government website.
+  <section class="hero" id="home">
+    <div class="container hero-content">
+      <span class="eyebrow">WELCOME TO OUR INFORMATION PORTAL</span>
+      <h1>Kerala Lottery<br><span>Information & Updates</span></h1>
+      <p>Find lottery information, published numbers and verified updates in one place.</p>
+      <div class="hero-actions">
+        <a href="#results" class="btn btn-primary">View Results</a>
+        <a href="#ticket" class="btn btn-outline">Check Ticket</a>
+      </div>
+      <p class="disclaimer" id="notice">
+        Independent information portal. Not an official Government website.
+      </p>
     </div>
   </section>
 
-  <section id="results">
-    <p class="eyebrow">LATEST UPDATES</p>
-    <h2>Lottery Results & Information</h2>
-    <div id="resultsList" class="cards">
-      <p>No verified results published yet.</p>
-    </div>
-  </section>
-
-  <section id="members">
-    <p class="eyebrow">MEMBER DIRECTORY</p>
-    <h2>Verified Members</h2>
-    <div id="membersList" class="member-grid">
-      <p>No members added yet.</p>
-    </div>
-  </section>
-
-  <section id="contact" class="contact">
-    <div>
-      <p class="eyebrow">CONTACT US</p>
-      <h2>Need help?</h2>
-      <p>Contact us through WhatsApp.</p>
-    </div>
-    <a id="waLink" class="button" href="#" hidden>
-      WhatsApp Contact
+  <section class="container quick-links">
+    <a href="#numbers" class="quick-card">
+      <span class="quick-icon">🎟️</span>
+      <strong>Lottery Numbers</strong>
+      <small>Latest published numbers</small>
     </a>
+    <a href="#ticket" class="quick-card">
+      <span class="quick-icon">🔎</span>
+      <strong>Ticket Check</strong>
+      <small>Check against published results</small>
+    </a>
+    <a href="#results" class="quick-card">
+      <span class="quick-icon">🏆</span>
+      <strong>Winning Results</strong>
+      <small>Published result information</small>
+    </a>
+    <a href="#members" class="quick-card">
+      <span class="quick-icon">👥</span>
+      <strong>Members</strong>
+      <small>Verified member directory</small>
+    </a>
+  </section>
+
+  <section class="section container" id="ticket">
+    <div class="section-heading">
+      <span class="eyebrow">TICKET INFORMATION</span>
+      <h2>Check Your Ticket</h2>
+      <p>Enter your number to compare it with results published on this website.</p>
+    </div>
+
+    <div class="ticket-box">
+      <form id="ticketForm">
+        <label for="ticketNumber">Enter Ticket Number</label>
+        <div class="ticket-input-row">
+          <input id="ticketNumber" type="text" maxlength="30"
+            placeholder="Enter your ticket number" required>
+          <button class="btn btn-primary" type="submit">Check Now</button>
+        </div>
+      </form>
+      <div id="ticketMessage" class="message" aria-live="polite"></div>
+      <small>For final confirmation, always check the official Kerala Lottery result.</small>
+    </div>
+  </section>
+
+  <section class="section section-light" id="numbers">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">LATEST UPDATES</span>
+        <h2>Lottery Numbers</h2>
+        <p>Numbers published by the website administrator.</p>
+      </div>
+      <div id="numbersList" class="cards-grid">
+        <p class="empty-state">No lottery numbers published yet.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container" id="results">
+    <div class="section-heading">
+      <span class="eyebrow">RESULT INFORMATION</span>
+      <h2>Winning Results</h2>
+      <p>Only results entered by the administrator are displayed here.</p>
+    </div>
+    <div id="resultsList" class="cards-grid">
+      <p class="empty-state">No confirmed results published yet.</p>
+    </div>
+  </section>
+
+  <section class="section section-light" id="members">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">OUR DIRECTORY</span>
+        <h2>Verified Members</h2>
+        <p>Members marked as verified by the administrator.</p>
+      </div>
+      <div id="membersList" class="cards-grid">
+        <p class="empty-state">No verified members available yet.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container" id="contact">
+    <div class="contact-panel">
+      <div>
+        <span class="eyebrow">GET IN TOUCH</span>
+        <h2>Contact Us on WhatsApp</h2>
+        <p>For general information and website enquiries.</p>
+      </div>
+      <a id="whatsappLink" class="btn btn-whatsapp" href="#" hidden
+         target="_blank" rel="noopener">WhatsApp Contact</a>
+    </div>
+  </section>
+
+  <section class="section container qr-section" id="qrSection" hidden>
+    <div class="section-heading">
+      <h2>QR Information</h2>
+      <p>QR image provided by the website administrator.</p>
+    </div>
+    <img id="publicQR" alt="QR Code" class="public-qr">
   </section>
 </main>
 
-<footer>
-  Independent information portal.
-  Not affiliated with the Government of Kerala.
+<footer class="site-footer">
+  <div class="container footer-content">
+    <strong>Kerala Lottery Information</strong>
+    <p>Independent information portal. Not affiliated with the Government of Kerala.</p>
+    <p>Always verify lottery information through official sources.</p>
+    <a href="/admin.html" class="admin-link">Admin Login</a>
+    <small>© <span id="currentYear"></span> Kerala Lottery Information</small>
+  </div>
 </footer>
 
 <script src="/app.js"></script>
