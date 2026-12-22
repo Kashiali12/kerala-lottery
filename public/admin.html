@@ -1,3 +1,102 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Admin setup</title><link rel="stylesheet" href="/style.css"></head>
-<body><header><h1>Admin page starter</h1></header><main><section><h2>Admin features are not enabled</h2><p>This page is only a layout placeholder. Do not enter passwords or private information here. Secure authentication and data storage must be implemented before deployment.</p><p><a href="/">Back to home</a></p></section></main><script src="/admin.js"></script></body></html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Panel</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="/">
+    <span class="logo">KL</span>
+    <span><b>Admin Panel</b><small>Website Management</small></span>
+  </a>
+  <nav><a href="/">View Website</a></nav>
+</header>
+
+<main class="admin-main">
+
+<section id="loginBox" class="panel narrow">
+  <p class="eyebrow">SECURE AREA</p>
+  <h1>Admin Login</h1>
+
+  <form id="loginForm">
+    <label>
+      Admin Password
+      <input id="password" type="password" required>
+    </label>
+    <button class="button" type="submit">Login</button>
+    <p id="loginMessage" class="error"></p>
+  </form>
+</section>
+
+<div id="dashboard" hidden>
+
+  <div class="section-head">
+    <h1>Website Settings</h1>
+    <button id="logout" class="button secondary">Logout</button>
+  </div>
+
+  <section class="panel">
+    <h2>General Settings</h2>
+    <form id="siteForm" class="form-grid">
+
+      <label>Website Name
+        <input id="title" maxlength="80">
+      </label>
+
+      <label>Logo Letters
+        <input id="logoText" maxlength="8">
+      </label>
+
+      <label>WhatsApp Number
+        <input id="whatsapp" placeholder="Country code + number">
+      </label>
+
+      <label class="wide">Website Notice
+        <textarea id="notice" rows="3"></textarea>
+      </label>
+
+      <div class="wide">
+        <button class="button">Save Settings</button>
+        <span id="siteMessage"></span>
+      </div>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2>Lottery Information</h2>
+    <p class="small muted">Only publish accurate information from authorized sources.</p>
+    <div id="resultEditor"></div>
+    <button id="addResult" class="button secondary">Add Entry</button>
+    <button id="saveResults" class="button">Save Results</button>
+    <span id="resultMessage"></span>
+  </section>
+
+  <section class="panel">
+    <h2>Member Management</h2>
+    <p class="small muted">Only mark genuinely verified members as verified.</p>
+    <div id="memberEditor"></div>
+    <button id="addMember" class="button secondary">Add Member</button>
+    <button id="saveMembers" class="button">Save Members</button>
+    <span id="memberMessage"></span>
+  </section>
+
+  <section class="panel">
+    <h2>QR Code</h2>
+    <p>
+      This portal does not collect lottery ticket payments or
+      prize-release fees. No lottery-payment QR collection is enabled.
+    </p>
+  </section>
+
+</div>
+</main>
+
+<footer>Admin Management Panel</footer>
+<script src="/admin.js"></script>
+</body>
+</html>
