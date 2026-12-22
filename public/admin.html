@@ -2,101 +2,277 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Admin Panel</title>
-<link rel="stylesheet" href="/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#075c3b">
+  <title>Admin Panel - Kerala Lottery Information</title>
+  <link rel="stylesheet" href="/style.css">
 </head>
-<body>
+<body class="admin-body">
 
-<header class="top">
-  <a class="brand" href="/">
-    <span class="logo">KL</span>
-    <span><b>Admin Panel</b><small>Website Management</small></span>
-  </a>
-  <nav><a href="/">View Website</a></nav>
-</header>
-
-<main class="admin-main">
-
-<section id="loginBox" class="panel narrow">
-  <p class="eyebrow">SECURE AREA</p>
-  <h1>Admin Login</h1>
-
-  <form id="loginForm">
-    <label>
-      Admin Password
-      <input id="password" type="password" required>
-    </label>
-    <button class="button" type="submit">Login</button>
-    <p id="loginMessage" class="error"></p>
-  </form>
-</section>
-
-<div id="dashboard" hidden>
-
-  <div class="section-head">
-    <h1>Website Settings</h1>
-    <button id="logout" class="button secondary">Logout</button>
-  </div>
-
-  <section class="panel">
-    <h2>General Settings</h2>
-    <form id="siteForm" class="form-grid">
-
-      <label>Website Name
-        <input id="title" maxlength="80">
-      </label>
-
-      <label>Logo Letters
-        <input id="logoText" maxlength="8">
-      </label>
-
-      <label>WhatsApp Number
-        <input id="whatsapp" placeholder="Country code + number">
-      </label>
-
-      <label class="wide">Website Notice
-        <textarea id="notice" rows="3"></textarea>
-      </label>
-
-      <div class="wide">
-        <button class="button">Save Settings</button>
-        <span id="siteMessage"></span>
+  <header class="admin-header">
+    <div class="container">
+      <div>
+        <h2>Kerala Lottery Admin</h2>
+        <small>Website Management Dashboard</small>
       </div>
-    </form>
-  </section>
+      <a href="/" class="btn btn-secondary btn-small">View Website</a>
+    </div>
+  </header>
 
-  <section class="panel">
-    <h2>Lottery Information</h2>
-    <p class="small muted">Only publish accurate information from authorized sources.</p>
-    <div id="resultEditor"></div>
-    <button id="addResult" class="button secondary">Add Entry</button>
-    <button id="saveResults" class="button">Save Results</button>
-    <span id="resultMessage"></span>
-  </section>
+  <main class="container admin-main">
 
-  <section class="panel">
-    <h2>Member Management</h2>
-    <p class="small muted">Only mark genuinely verified members as verified.</p>
-    <div id="memberEditor"></div>
-    <button id="addMember" class="button secondary">Add Member</button>
-    <button id="saveMembers" class="button">Save Members</button>
-    <span id="memberMessage"></span>
-  </section>
+    <!-- LOGIN SECTION -->
+    <section id="loginSection" class="admin-panel">
+      <h2>Admin Login</h2>
+      <p>Enter your administrator password to continue.</p>
 
-  <section class="panel">
-    <h2>QR Code</h2>
-    <p>
-      This portal does not collect lottery ticket payments or
-      prize-release fees. No lottery-payment QR collection is enabled.
-    </p>
-  </section>
+      <form id="loginForm">
+        <div style="margin-top:16px;">
+          <label for="adminPassword">Admin Password</label>
+          <input
+            id="adminPassword"
+            type="password"
+            placeholder="Enter admin password"
+            autocomplete="current-password"
+            required
+          >
+        </div>
 
-</div>
-</main>
+        <div class="admin-actions">
+          <button type="submit" class="btn btn-primary">Login</button>
+        </div>
 
-<footer>Admin Management Panel</footer>
-<script src="/admin.js"></script>
+        <p id="loginMessage" class="admin-status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="dashboardSection" hidden>
+
+      <div class="admin-panel">
+        <h2>Dashboard</h2>
+        <p>Manage your public website from this private admin panel.</p>
+
+        <div class="admin-actions">
+          <button id="refreshButton" class="btn btn-secondary" type="button">
+            Refresh Data
+          </button>
+          <button id="logoutButton" class="btn btn-danger" type="button">
+            Logout
+          </button>
+        </div>
+
+        <p id="adminMessage" class="admin-status" aria-live="polite"></p>
+      </div>
+
+      <!-- WEBSITE SETTINGS -->
+      <section class="admin-panel">
+        <h2>Website Settings</h2>
+
+        <form id="settingsForm" class="admin-form">
+          <div class="form-full">
+            <label for="websiteName">Website Name</label>
+            <input id="websiteName" maxlength="100" required>
+          </div>
+
+          <div>
+            <label for="logoLetter">Logo Letters</label>
+            <input id="logoLetter" maxlength="5" placeholder="KL">
+          </div>
+
+          <div>
+            <label for="whatsappNumber">WhatsApp Number</label>
+            <input
+              id="whatsappNumber"
+              type="tel"
+              maxlength="20"
+              placeholder="Country code + number"
+            >
+          </div>
+
+          <div class="form-full">
+            <label for="websiteNotice">Website Notice</label>
+            <textarea
+              id="websiteNotice"
+              rows="3"
+              maxlength="500"
+            ></textarea>
+          </div>
+
+          <div class="form-full admin-actions">
+            <button type="submit" class="btn btn-primary">
+              Save Website Settings
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- LOGO UPLOAD -->
+      <section class="admin-panel">
+        <h2>Website Logo</h2>
+        <label for="logoUpload">Choose Logo Image</label>
+        <input
+          id="logoUpload"
+          type="file"
+          accept="image/png,image/jpeg,image/webp,image/gif"
+        >
+        <img id="logoPreview" class="image-preview" alt="Logo Preview" hidden>
+
+        <div class="admin-actions">
+          <button id="uploadLogoButton" class="btn btn-primary" type="button">
+            Upload Logo
+          </button>
+          <button id="deleteLogoButton" class="btn btn-danger" type="button">
+            Remove Logo
+          </button>
+        </div>
+      </section>
+
+      <!-- QR UPLOAD -->
+      <section class="admin-panel">
+        <h2>QR Code Image</h2>
+        <p>Upload or replace the QR image displayed on the public website.</p>
+
+        <label for="qrUpload">Choose QR Image</label>
+        <input
+          id="qrUpload"
+          type="file"
+          accept="image/png,image/jpeg,image/webp,image/gif"
+        >
+        <img id="qrPreview" class="image-preview" alt="QR Preview" hidden>
+
+        <div class="admin-actions">
+          <button id="uploadQRButton" class="btn btn-primary" type="button">
+            Upload QR Image
+          </button>
+          <button id="deleteQRButton" class="btn btn-danger" type="button">
+            Remove QR Image
+          </button>
+        </div>
+      </section>
+
+      <!-- MEMBER MANAGEMENT -->
+      <section class="admin-panel">
+        <h2>Member Management</h2>
+        <p>Add members here. A member will appear publicly only after you verify them.</p>
+
+        <form id="memberForm" class="admin-form">
+          <div>
+            <label for="memberName">Member Name</label>
+            <input id="memberName" maxlength="100" required>
+          </div>
+
+          <div>
+            <label for="memberDate">Date</label>
+            <input id="memberDate" type="date">
+          </div>
+
+          <div class="form-full">
+            <label for="memberDetails">Member Details</label>
+            <textarea id="memberDetails" rows="2" maxlength="500"></textarea>
+          </div>
+
+          <div class="form-full">
+            <button type="submit" class="btn btn-primary">
+              Add Member
+            </button>
+          </div>
+        </form>
+
+        <h3>Members List</h3>
+        <div id="adminMembersList" class="admin-list">
+          <p class="empty-state">No members loaded.</p>
+        </div>
+      </section>
+
+      <!-- LOTTERY NUMBERS -->
+      <section class="admin-panel">
+        <h2>Lottery Numbers Management</h2>
+
+        <form id="numberForm" class="admin-form">
+          <div>
+            <label for="numberTitle">Title</label>
+            <input id="numberTitle" maxlength="100" placeholder="Lottery title" required>
+          </div>
+
+          <div>
+            <label for="lotteryNumber">Lottery Number</label>
+            <input id="lotteryNumber" maxlength="50" required>
+          </div>
+
+          <div>
+            <label for="numberDate">Date</label>
+            <input id="numberDate" type="date">
+          </div>
+
+          <div class="form-full">
+            <button type="submit" class="btn btn-primary">
+              Add Lottery Number
+            </button>
+          </div>
+        </form>
+
+        <h3>Published Numbers</h3>
+        <div id="adminNumbersList" class="admin-list">
+          <p class="empty-state">No numbers loaded.</p>
+        </div>
+      </section>
+
+      <!-- RESULTS MANAGEMENT -->
+      <section class="admin-panel">
+        <h2>Winning Results Management</h2>
+
+        <form id="resultForm" class="admin-form">
+          <div>
+            <label for="resultTitle">Result Title</label>
+            <input id="resultTitle" maxlength="100" required>
+          </div>
+
+          <div>
+            <label for="resultNumber">Result Number</label>
+            <input id="resultNumber" maxlength="50" required>
+          </div>
+
+          <div>
+            <label for="resultDate">Result Date</label>
+            <input id="resultDate" type="date">
+          </div>
+
+          <div>
+            <label for="resultSource">Official Source / Reference</label>
+            <input
+              id="resultSource"
+              maxlength="300"
+              placeholder="Enter source or reference"
+              required
+            >
+          </div>
+
+          <div class="form-full">
+            <button type="submit" class="btn btn-primary">
+              Publish Result
+            </button>
+          </div>
+        </form>
+
+        <h3>Published Results</h3>
+        <div id="adminResultsList" class="admin-list">
+          <p class="empty-state">No results loaded.</p>
+        </div>
+      </section>
+
+      <div class="admin-panel">
+        <p>
+          Important: Only publish information you have checked against a reliable
+          source. This is an independent information website, not an official
+          Kerala Government website.
+        </p>
+      </div>
+
+    </section>
+  </main>
+
+  <script src="/admin.js"></script>
 </body>
 </html>
