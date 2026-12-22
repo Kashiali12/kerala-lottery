@@ -1,18 +1,20 @@
 
 {
-  "name": "kerala-lottery-portal",
-  "version": "1.0.0",
+  "name": "kerala-lottery-information",
+  "version": "2.0.0",
   "private": true,
+  "description": "Independent Kerala Lottery Information Portal",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
   },
-  "dependencies": {
-    "express": "^4.21.2",
-    "express-session": "^1.18.1",
-    "helmet": "^8.0.0"
-  },
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "pg": "^8.13.1"
   }
 }
