@@ -1,315 +1,274 @@
 
-"use strict";
+const $ = (id) => document.getElementById(id);
 
-document.addEventListener("DOMContentLoaded", () => {
-  const $ = (id) => document.getElementById(id);
+let publicData = {
+  settings: {},
+  members: [],
+  numbers: [],
+  results: []
+};
 
-  // Mobile navigation
-  const menuToggle = $("menuToggle");
-  const mainNav = $("mainNav");
+function safeText(value) {
+  return String(value ?? "");
+}
 
-  if (menuToggle && mainNav) {
-    menuToggle.addEventListener("click", () => {
-      mainNav.classList.toggle("open");
-    });
+function showMessage(element, message, success = false) {
+  if (!element) return;
+  element.textContent = message;
+  element.style.color = success ? "#13763a" : "#b42318";
+}
 
-    mainNav.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        mainNav.classList.remove("open");
-      });
-    });
+function imageOrFallback(url) {
+  return url || "";
+}
+
+function formatDate(value) {
+  if (!value) return "Not provided";
+  return safeText(value);
+}
+
+function whatsappUrl(number) {
+  const digits = safeText(number).replace(/\D/g, "");
+  return digits ? `https://wa.me/${digits}` : "";
+}
+
+async function loadPublicData() {
+  try {
+    const response = await fetch("/api/public");
+    if (!response.ok) throw new Error("Could not load website data.");
+
+    publicData = await response.json();
+
+    renderSettings();
+    renderMembers();
+    renderResults();
+    renderNumbers();
+  } catch (error) {
+    console.error(error);
+    const members = $("verifiedMembers");
+    if (members) {
+      members.textContent = "Website data could not be loaded. Please try again later.";
+    }
+  }
+}
+
+function renderSettings() {
+  const settings = publicData.settings || {};
+  const name = settings.websiteName || "KERALA LOTTERY";
+
+  if ($("siteName")) $("siteName").textContent = name;
+  if ($("footerSiteName")) $("footerSiteName").textContent = name;
+  if ($("currentYear")) $("currentYear").textContent = new Date().getFullYear();
+
+  const logo = $("logoLetter");
+  if (logo) {
+    if (settings.logo) {
+      logo.textContent = "";
+      logo.style.backgroundImage = `url("${settings.logo}")`;
+      logo.style.backgroundSize = "cover";
+      logo.style.backgroundPosition = "center";
+    } else {
+      logo.style.backgroundImage = "none";
+      logo.textContent = "KL";
+    }
   }
 
-  // Current year
-  if ($("currentYear")) {
-    $("currentYear").textContent = new Date().getFullYear();
+  const link = $("whatsappLink");
+  const url = whatsappUrl(settings.whatsapp);
+
+  if (link) {
+    if (url) {
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.style.display = "flex";
+    } else {
+      link.removeAttribute("href");
+      link.style.display = "none";
+    }
+  }
+}
+
+function renderMembers() {
+  const container = $("verifiedMembers");
+  if (!container) return;
+
+  const members = (publicData.members || []).filter(
+    (member) => member.verified === true
+  );
+
+  container.replaceChildren();
+
+  if (!members.length) {
+    const empty = document.createElement("p");
+    empty.className = "empty-message";
+    empty.textContent = "No verified members have been added yet.";
+    container.appendChild(empty);
+    return;
   }
 
-  // Safe text helper
-  function makeElement(tag, className, value) {
-    const element = document.createElement(tag);
-    if (className) element.className = className;
-    if (value !== undefined && value !== null) {
-      element.textContent = String(value);
-    }
-    return element;
-  }
+  members.forEach((member) => {
+    const card = document.createElement("article");
+    card.className = "member-card";
 
-  function showEmpty(container, message) {
-    if (!container) return;
-    container.replaceChildren(
-      makeElement("p", "empty-state", message)
-    );
-  }
-
-  function addInfoCard(container, title, details, date, verified) {
-    if (!container) return;
-
-    const card = makeElement("article", "info-card");
-    card.appendChild(makeElement("h3", "", title));
-
-    if (details) {
-      card.appendChild(makeElement("p", "", details));
+    if (member.photo) {
+      const photo = document.createElement("img");
+      photo.src = imageOrFallback(member.photo);
+      photo.alt = "Member photo";
+      photo.loading = "lazy";
+      card.appendChild(photo);
     }
 
-    if (date) {
-      card.appendChild(makeElement("p", "card-date", date));
-    }
+    const name = document.createElement("h3");
+    name.textContent = safeText(member.name);
+    card.appendChild(name);
 
-    if (verified) {
-      card.appendChild(
-        makeElement("span", "verified-label", "✓ Verified Member")
-      );
-    }
+    const badge = document.createElement("span");
+    badge.className = "verified-badge";
+    badge.textContent = "✓ VERIFIED";
+    card.appendChild(badge);
+
+    const memberId = document.createElement("p");
+    memberId.textContent = `Member ID: ${safeText(member.memberId)}`;
+    card.appendChild(memberId);
 
     container.appendChild(card);
+  });
+}
+
+function renderResults() {
+  const container = $("latestResults");
+  if (!container) return;
+
+  container.replaceChildren();
+
+  const results = publicData.results || [];
+
+  if (!results.length) {
+    const empty = document.createElement("p");
+    empty.className = "empty-message";
+    empty.textContent = "No lottery results have been published yet.";
+    container.appendChild(empty);
+    return;
   }
 
-  // Load public website information
-  async function loadWebsite() {
-    try {
-      const response = await fetch("/api/public", {
-        method: "GET",
-        headers: { "Accept": "application/json" }
-      });
+  results.forEach((result) => {
+    const card = document.createElement("article");
+    card.className = "result-card";
 
-      if (!response.ok) {
-        throw new Error("Website information could not be loaded.");
-      }
+    const title = document.createElement("h3");
+    title.textContent = safeText(result.title || "Lottery Result");
 
-      const data = await response.json();
+    const number = document.createElement("p");
+    number.textContent = `Number: ${safeText(result.number)}`;
 
-      const settings = data.settings || {};
-      const members = Array.isArray(data.members) ? data.members : [];
-      const numbers = Array.isArray(data.numbers) ? data.numbers : [];
-      const results = Array.isArray(data.results) ? data.results : [];
+    const date = document.createElement("p");
+    date.textContent = `Date: ${formatDate(result.date)}`;
 
-      // Website name
-      const websiteName =
-        settings.websiteName || "Kerala Lottery Information";
+    card.append(title, number, date);
+    container.appendChild(card);
+  });
+}
 
-      if ($("siteTitle")) {
-        $("siteTitle").textContent = websiteName;
-      }
+function renderNumbers() {
+  const container = $("lotteryNumbers");
+  if (!container) return;
 
-      document.title = websiteName;
+  container.replaceChildren();
 
-      // Website logo
-      const logo = $("siteLogo");
-      const logoLetter = $("logoLetter");
+  const numbers = publicData.numbers || [];
 
-      if (logo && settings.logo) {
-        logo.src = settings.logo;
-        logo.hidden = false;
+  if (!numbers.length) {
+    const empty = document.createElement("p");
+    empty.className = "empty-message";
+    empty.textContent = "No archived numbers have been added yet.";
+    container.appendChild(empty);
+    return;
+  }
 
-        if (logoLetter) logoLetter.hidden = true;
+  numbers.forEach((item) => {
+    const card = document.createElement("article");
+    card.className = "number-card";
 
-        logo.onerror = () => {
-          logo.hidden = true;
-          if (logoLetter) logoLetter.hidden = false;
-        };
-      } else {
-        if (logo) logo.hidden = true;
-        if (logoLetter) {
-          logoLetter.hidden = false;
-          logoLetter.textContent = "KL";
-        }
-      }
+    const title = document.createElement("h3");
+    title.textContent = safeText(item.number);
 
-      // Website notice
-      if ($("notice")) {
-        $("notice").textContent =
-          settings.notice ||
-          "Independent information portal. Not an official Government website.";
-      }
+    const description = document.createElement("p");
+    description.textContent = safeText(item.title);
 
-      // WhatsApp contact
-      const whatsapp = $("whatsappLink");
-      if (whatsapp) {
-        const phone = String(settings.whatsapp || "").replace(/\D/g, "");
+    const date = document.createElement("p");
+    date.textContent = `Date: ${formatDate(item.date)}`;
 
-        if (phone) {
-          whatsapp.href = "https://wa.me/" + phone;
-          whatsapp.hidden = false;
-        } else {
-          whatsapp.hidden = true;
-        }
-      }
+    card.append(title, description, date);
+    container.appendChild(card);
+  });
+}
 
-      // QR code
-      const qrSection = $("qrSection");
-      const qrImage = $("publicQR");
+function renderTicketProfile(member) {
+  const profile = $("ticketProfile");
+  if (!profile) return;
 
-      if (qrSection && qrImage) {
-        if (settings.qrCode) {
-          qrImage.src = settings.qrCode;
-          qrSection.hidden = false;
-        } else {
-          qrImage.removeAttribute("src");
-          qrSection.hidden = true;
-        }
-      }
+  profile.hidden = false;
 
-      // Lottery numbers
-      const numbersContainer = $("numbersList");
+  if ($("profilePhoto")) {
+    $("profilePhoto").src = member.photo || "";
+    $("profilePhoto").style.display = member.photo ? "block" : "none";
+  }
 
-      if (numbersContainer) {
-        numbersContainer.replaceChildren();
+  if ($("profileName")) $("profileName").textContent = safeText(member.name);
+  if ($("profileMemberId")) $("profileMemberId").textContent = safeText(member.memberId);
+  if ($("profileTicket")) $("profileTicket").textContent = safeText(member.ticketNumber);
+  if ($("profileDate")) $("profileDate").textContent = formatDate(member.registrationDate);
+  if ($("profilePrize")) $("profilePrize").textContent = safeText(member.prizeAmount || "Not provided");
+  if ($("profilePrizeDetails")) $("profilePrizeDetails").textContent = safeText(member.prizeDetails || "Not provided");
+}
 
-        if (numbers.length === 0) {
-          showEmpty(numbersContainer, "No lottery numbers published yet.");
-        } else {
-          numbers.forEach((item) => {
-            addInfoCard(
-              numbersContainer,
-              item.title || "Lottery Number",
-              "Number: " + (item.number || "Not provided"),
-              item.date || "",
-              false
-            );
-          });
-        }
-      }
+async function checkTicket() {
+  const input = $("ticketNumber");
+  const message = $("ticketMessage");
+  const profile = $("ticketProfile");
 
-      // Winning results
-      const resultsContainer = $("resultsList");
+  if (profile) profile.hidden = true;
 
-      if (resultsContainer) {
-        resultsContainer.replaceChildren();
+  const number = input ? input.value.trim() : "";
 
-        if (results.length === 0) {
-          showEmpty(resultsContainer, "No results published yet.");
-        } else {
-          results.forEach((item) => {
-            const card = makeElement("article", "info-card");
+  if (!number) {
+    showMessage(message, "Please enter your ticket number.");
+    return;
+  }
 
-            card.appendChild(
-              makeElement("h3", "", item.title || "Lottery Result")
-            );
+  showMessage(message, "Checking ticket number...", true);
 
-            card.appendChild(
-              makeElement(
-                "p",
-                "",
-                "Number: " + (item.number || "Not provided")
-              )
-            );
+  try {
+    const response = await fetch(
+      `/api/ticket-check?number=${encodeURIComponent(number)}`
+    );
 
-            if (item.date) {
-              card.appendChild(makeElement("p", "card-date", item.date));
-            }
+    const data = await response.json();
 
-            if (item.source) {
-              const source = makeElement("p", "", "Source: " + item.source);
-              card.appendChild(source);
-            }
-
-            resultsContainer.appendChild(card);
-          });
-        }
-      }
-
-      // Verified members only
-      const membersContainer = $("membersList");
-
-      if (membersContainer) {
-        membersContainer.replaceChildren();
-
-        if (members.length === 0) {
-          showEmpty(membersContainer, "No verified members available yet.");
-        } else {
-          members
-            .filter((member) => member.verified === true)
-            .forEach((member) => {
-              addInfoCard(
-                membersContainer,
-                member.name || "Member",
-                member.details || "",
-                member.date || "",
-                true
-              );
-            });
-
-          if (!membersContainer.children.length) {
-            showEmpty(
-              membersContainer,
-              "No verified members available yet."
-            );
-          }
-        }
-      }
-
-    } catch (error) {
-      console.error("Website loading error:", error);
-
-      showEmpty(
-        $("numbersList"),
-        "Unable to load lottery numbers. Please try again later."
-      );
-
-      showEmpty(
-        $("resultsList"),
-        "Unable to load results. Please try again later."
-      );
-
-      showEmpty(
-        $("membersList"),
-        "Unable to load members. Please try again later."
-      );
+    if (!response.ok || !data.member) {
+      showMessage(message, data.message || "No verified member found for this ticket number.");
+      return;
     }
+
+    showMessage(message, "Verified member record found.", true);
+    renderTicketProfile(data.member);
+  } catch (error) {
+    console.error(error);
+    showMessage(message, "Unable to check right now. Please try again.");
   }
+}
 
-  // Ticket check
-  const ticketForm = $("ticketForm");
+const checkButton = $("checkTicketBtn");
+if (checkButton) {
+  checkButton.addEventListener("click", checkTicket);
+}
 
-  if (ticketForm) {
-    ticketForm.addEventListener("submit", async (event) => {
-      event.preventDefault();
+const ticketInput = $("ticketNumber");
+if (ticketInput) {
+  ticketInput.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") checkTicket();
+  });
+}
 
-      const input = $("ticketNumber");
-      const message = $("ticketMessage");
-
-      if (!input || !message) return;
-
-      const number = input.value.trim();
-
-      if (!number) {
-        message.textContent = "Please enter your ticket number.";
-        message.style.color = "#b93838";
-        return;
-      }
-
-      message.textContent = "Checking...";
-      message.style.color = "#68776f";
-
-      try {
-        const response = await fetch(
-          "/api/ticket-check?number=" + encodeURIComponent(number),
-          {
-            method: "GET",
-            headers: { "Accept": "application/json" }
-          }
-        );
-
-        const data = await response.json();
-
-        if (!response.ok) {
-          throw new Error(data.message || "Ticket check failed.");
-        }
-
-        message.textContent =
-          data.message || "Please verify your ticket through official sources.";
-
-        message.style.color = data.found ? "#087442" : "#b07818";
-
-      } catch (error) {
-        message.textContent =
-          error.message || "Unable to check ticket. Please try again.";
-
-        message.style.color = "#b93838";
-      }
-    });
-  }
-
-  loadWebsite();
-});
+loadPublicData();
