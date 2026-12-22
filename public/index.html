@@ -1,16 +1,72 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kerala Lottery Information</title><link rel="stylesheet" href="/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kerala Lottery Information</title>
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <header><h1>Kerala Lottery Information</h1><p>Independent information portal</p></header>
-  <main>
-    <section class="notice"><strong>Notice:</strong> This is an independent information website and is not affiliated with or operated by the Government of Kerala.</section>
-    <section><h2>Lottery information</h2><p>Verified results and announcements will be added here when reliable, authorized information is available.</p></section>
-    <section><h2>Winner verification</h2><p>No winner claim is verified on this page. Please check official sources before relying on any result.</p></section>
-  </main>
-  <footer>Independent information portal</footer>
-  <script src="/app.js"></script>
-</body></html>
+
+<header class="top">
+  <a class="brand" href="/">
+    <span class="logo" id="logo">KL</span>
+    <span>
+      <b id="siteTitle">Kerala Lottery Information</b>
+      <small>Independent Information Portal</small>
+    </span>
+  </a>
+  <nav>
+    <a href="#results">Results</a>
+    <a href="#members">Members</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow">INDEPENDENT INFORMATION</p>
+    <h1 id="heroTitle">Kerala Lottery Information</h1>
+    <p>Information and updates in one place.</p>
+    <div class="notice" id="notice">
+      Independent information portal. Not an official government website.
+    </div>
+  </section>
+
+  <section id="results">
+    <p class="eyebrow">LATEST UPDATES</p>
+    <h2>Lottery Results & Information</h2>
+    <div id="resultsList" class="cards">
+      <p>No verified results published yet.</p>
+    </div>
+  </section>
+
+  <section id="members">
+    <p class="eyebrow">MEMBER DIRECTORY</p>
+    <h2>Verified Members</h2>
+    <div id="membersList" class="member-grid">
+      <p>No members added yet.</p>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div>
+      <p class="eyebrow">CONTACT US</p>
+      <h2>Need help?</h2>
+      <p>Contact us through WhatsApp.</p>
+    </div>
+    <a id="waLink" class="button" href="#" hidden>
+      WhatsApp Contact
+    </a>
+  </section>
+</main>
+
+<footer>
+  Independent information portal.
+  Not affiliated with the Government of Kerala.
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
