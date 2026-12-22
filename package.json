@@ -1,10 +1,18 @@
+
 {
-  "name": "kerala-lottery-independent-portal",
+  "name": "kerala-lottery-portal",
   "version": "1.0.0",
   "private": true,
-  "description": "Independent lottery information portal starter",
   "main": "server.js",
-  "scripts": {"start": "node server.js"},
-  "dependencies": {"express": "^4.21.2"},
-  "engines": {"node": ">=18"}
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "helmet": "^8.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
 }
