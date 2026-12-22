@@ -226,7 +226,9 @@ function resetMemberForm() {
   $("saveMemberButton").textContent = "SAVE MEMBER";
 }
 
-async function saveMember() {
+async function saveMember(event) {
+  event.preventDefault();
+
   try {
     const editId = $("memberEditId").value;
 
@@ -503,7 +505,7 @@ document.addEventListener("DOMContentLoaded", () => {
   $("uploadQrButton").addEventListener("click", () => uploadImage("qrCode"));
   $("deleteQrButton").addEventListener("click", () => deleteImage("qrCode"));
 
-  $("saveMemberButton").addEventListener("click", saveMember);
+  $("memberForm").addEventListener("submit", saveMember);
   $("cancelEditButton").addEventListener("click", resetMemberForm);
 
   $("saveNumberButton").addEventListener("click", saveNumber);
