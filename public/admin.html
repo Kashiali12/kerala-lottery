@@ -4,43 +4,362 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kerala Lottery - Admin Panel</title>
+<meta name="theme-color" content="#08291e">
+<title>Kerala Lottery - Admin Dashboard</title>
 <link rel="stylesheet" href="/style.css">
+
 <style>
-.admin-wrap{width:min(1050px,94%);margin:25px auto}
-.admin-top{background:linear-gradient(135deg,#063d2b,#0c5940);border:1px solid #e8bd58;border-radius:18px;padding:25px;margin-bottom:22px}
-.admin-top h1{color:#ffe39a}
-.admin-card{background:#0b3025;border:1px solid rgba(232,189,88,.3);border-radius:17px;padding:22px;margin-bottom:20px;box-shadow:0 10px 25px #0003}
-.admin-card h2{color:#ffe39a;margin-bottom:18px}
-.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.admin-field{margin-bottom:14px}
-.admin-field label{display:block;color:#ffe39a;font-weight:bold;margin-bottom:6px;font-size:14px}
-.admin-field input,.admin-field select,.admin-field textarea{width:100%;padding:13px;background:#031f18;color:white;border:1px solid rgba(232,189,88,.35);border-radius:10px}
-.admin-field textarea{min-height:80px}
-.admin-button{background:#0c5940;color:white;border:1px solid #e8bd58;border-radius:9px;padding:12px 17px;font-weight:bold;margin:4px}
-.admin-button.gold{background:linear-gradient(135deg,#ffe39a,#bd8b2f);color:#172318}
-.admin-button.red{background:#9e2929;border-color:#e66}
-.admin-button.gray{background:#47574e}
-.admin-message{margin-top:12px;font-weight:bold}
-.admin-list{display:grid;gap:12px}
-.admin-item{background:#06271e;border:1px solid rgba(232,189,88,.25);border-radius:12px;padding:15px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.admin-item strong{color:#ffe39a}
-.admin-item small{display:block;color:#c3d3ca;margin-top:5px}
-.admin-status{font-weight:bold}
-.admin-status.yes{color:#75e6a8}
-.admin-status.no{color:#ff9999}
-.admin-divider{border:0;border-top:1px solid #ffffff25;margin:22px 0}
-.admin-hidden{display:none!important}
-#loginSection{max-width:500px;margin:70px auto}
-#dashboard{padding-bottom:30px}
-@media(max-width:600px){.admin-card{padding:15px}.admin-top{padding:18px}.admin-button{padding:11px 13px}}
+.admin-body {
+  background: #f3f5ef;
+  color: #25352d;
+  min-height: 100vh;
+}
+
+.admin-header {
+  background: linear-gradient(135deg,#08291e,#14563d);
+  border-bottom: 3px solid #d8b45c;
+  padding: 17px 20px;
+  color: white;
+}
+
+.admin-header-inner {
+  max-width: 1150px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.admin-logo {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #d8b45c;
+  border-radius: 14px;
+  color: #f2d991;
+  font-size: 22px;
+  font-weight: 900;
+  overflow: hidden;
+}
+
+.admin-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.admin-header h1 {
+  font-size: 19px;
+  color: #fff;
+}
+
+.admin-header p {
+  font-size: 11px;
+  color: #f2d991;
+  letter-spacing: 2px;
+}
+
+.admin-wrap {
+  width: min(1050px,94%);
+  margin: 25px auto;
+}
+
+.admin-top {
+  background: linear-gradient(135deg,#08291e,#176044);
+  color: white;
+  border: 1px solid #d8b45c;
+  border-radius: 18px;
+  padding: 25px;
+  margin-bottom: 22px;
+}
+
+.admin-top h1 {
+  color: #f2d991;
+  margin-bottom: 5px;
+}
+
+.admin-top p {
+  color: #e0ebe3;
+}
+
+.admin-card {
+  background: white;
+  border: 1px solid #e4e9e2;
+  border-radius: 17px;
+  padding: 23px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 25px rgba(8,41,30,.07);
+}
+
+.admin-card h2 {
+  color: #103d2d;
+  margin-bottom: 17px;
+  font-size: 21px;
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 12px;
+}
+
+.admin-field {
+  margin-bottom: 14px;
+}
+
+.admin-field label {
+  display: block;
+  color: #244b37;
+  font-weight: bold;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+
+.admin-field input,
+.admin-field select,
+.admin-field textarea {
+  width: 100%;
+  padding: 13px;
+  background: #fbfcf9;
+  color: #25352d;
+  border: 1px solid #dce4dc;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.admin-field textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+.admin-button {
+  background: #103d2d;
+  color: white;
+  border: 1px solid #d8b45c;
+  border-radius: 9px;
+  padding: 12px 17px;
+  font-weight: bold;
+  margin: 4px;
+  cursor: pointer;
+}
+
+.admin-button.gold {
+  background: linear-gradient(135deg,#f2d991,#c69b43);
+  color: #173326;
+}
+
+.admin-button.red {
+  background: #a82e2e;
+  border-color: #a82e2e;
+}
+
+.admin-button.gray {
+  background: #65736a;
+  border-color: #65736a;
+}
+
+.admin-button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.admin-message {
+  margin-top: 12px;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.admin-divider {
+  border: 0;
+  border-top: 1px solid #e6e9e3;
+  margin: 23px 0;
+}
+
+.admin-hidden {
+  display: none !important;
+}
+
+#loginSection {
+  max-width: 480px;
+  margin: 70px auto;
+}
+
+#dashboard {
+  padding-bottom: 35px;
+}
+
+/* QR panel stays centered while scrolling */
+.admin-qr-sticky {
+  position: sticky;
+  top: 10px;
+  z-index: 50;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin: 20px auto;
+  pointer-events: none;
+}
+
+.admin-qr-panel {
+  pointer-events: auto;
+  width: 230px;
+  background: #fff;
+  border: 2px solid #d8b45c;
+  border-radius: 17px;
+  padding: 12px;
+  text-align: center;
+  box-shadow: 0 8px 28px rgba(0,0,0,.17);
+}
+
+.admin-qr-panel h3 {
+  color: #103d2d;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.admin-qr-panel img {
+  width: 100%;
+  max-height: 185px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.admin-qr-placeholder {
+  min-height: 115px;
+  display: grid;
+  place-items: center;
+  background: #f3f5ef;
+  border: 1px dashed #c9b16e;
+  border-radius: 9px;
+  color: #718078;
+  font-size: 12px;
+}
+
+.admin-list {
+  display: grid;
+  gap: 12px;
+}
+
+.admin-list .admin-item {
+  background: #f8faf6;
+  border: 1px solid #e3e9df;
+  border-radius: 12px;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.admin-list-info strong {
+  color: #103d2d;
+}
+
+.admin-list-info p {
+  color: #718078;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.admin-list img {
+  width: 65px;
+  height: 65px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 2px solid #d8b45c;
+}
+
+.admin-status.yes {
+  color: #14753a;
+  font-weight: bold;
+}
+
+.admin-status.no {
+  color: #b13b32;
+  font-weight: bold;
+}
+
+.admin-whatsapp {
+  position: fixed;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 9999;
+  width: 65px;
+  height: 65px;
+  background: #20c66b;
+  color: white;
+  border: 2px solid white;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-shadow: 0 5px 20px #0004;
+}
+
+.admin-whatsapp span:first-child {
+  font-size: 27px;
+  line-height: 1;
+}
+
+.admin-whatsapp small {
+  font-size: 7px;
+  font-weight: bold;
+}
+
+.admin-footer {
+  background: #08291e;
+  color: white;
+  padding: 22px;
+  text-align: center;
+  font-size: 13px;
+}
+
+.admin-footer a {
+  color: #f2d991;
+  display: inline-block;
+  margin-top: 7px;
+}
+
+@media(max-width:600px) {
+  .admin-card {
+    padding: 16px;
+  }
+
+  .admin-top {
+    padding: 18px;
+  }
+
+  .admin-qr-panel {
+    width: 195px;
+  }
+
+  .admin-whatsapp {
+    right: 8px;
+    width: 57px;
+    height: 57px;
+  }
+
+  .admin-whatsapp span:first-child {
+    font-size: 23px;
+  }
+
+  .admin-button {
+    padding: 11px 12px;
+  }
+}
 </style>
 </head>
-<body>
 
-<header class="site-header">
-  <div class="logo-area">
-    <div id="logoLetter">KL</div>
+<body class="admin-body">
+
+<header class="admin-header">
+  <div class="admin-header-inner">
+    <div class="admin-logo" id="logoLetter">KL</div>
     <div>
       <h1 id="siteName">KERALA LOTTERY</h1>
       <p>ADMINISTRATION PANEL</p>
@@ -53,178 +372,257 @@
 <section class="admin-card" id="loginSection">
   <h2>Admin Login</h2>
   <p>Enter your administrator password.</p>
+
   <div class="admin-field">
     <label for="adminPassword">Admin Password</label>
-    <input id="adminPassword" type="password" placeholder="Enter password" autocomplete="current-password">
+    <input id="adminPassword" type="password"
+      placeholder="Enter password"
+      autocomplete="current-password">
   </div>
-  <button class="admin-button gold" id="loginButton" type="button">LOGIN</button>
+
+  <button class="admin-button gold" id="loginButton" type="button">
+    LOGIN
+  </button>
   <p class="admin-message" id="loginMessage"></p>
 </section>
 
 <section id="dashboard" class="admin-hidden">
 
-<div class="admin-top">
-  <h1>Admin Dashboard</h1>
-  <p>Manage your website, members, winners and lottery records.</p>
-  <button class="admin-button gold" id="logoutButton" type="button">LOG OUT</button>
-</div>
+  <div class="admin-top">
+    <h1>Admin Dashboard</h1>
+    <p>Manage members, verification, QR code and lottery records.</p>
+    <button class="admin-button gold" id="logoutButton" type="button">
+      LOG OUT
+    </button>
+  </div>
 
-<section class="admin-card">
-<h2>Website Settings</h2>
-<div class="admin-field">
-<label for="websiteName">Website Name</label>
-<input id="websiteName" type="text">
-</div>
-<div class="admin-field">
-<label for="whatsappNumber">WhatsApp Number</label>
-<input id="whatsappNumber" type="tel" placeholder="Country code + number">
-</div>
-<div class="admin-field">
-<label for="websiteNotice">Website Notice</label>
-<textarea id="websiteNotice"></textarea>
-</div>
-<button class="admin-button gold" id="saveSettingsButton" type="button">SAVE SETTINGS</button>
-<p class="admin-message" id="settingsMessage"></p>
+  <!-- Fixed-position QR preview area -->
+  <div class="admin-qr-sticky">
+    <div class="admin-qr-panel">
+      <h3>YOUR QR CODE</h3>
+      <img id="adminQrPreview" alt="Uploaded QR Code" hidden>
+      <div id="adminQrPlaceholder" class="admin-qr-placeholder">
+        QR image will appear here after upload.
+      </div>
+    </div>
+  </div>
 
-<hr class="admin-divider">
-<h2>Website Logo Upload</h2>
-<div class="admin-field">
-<label for="logoFile">Choose Logo</label>
-<input id="logoFile" type="file" accept="image/*">
-</div>
-<button class="admin-button" id="uploadLogoButton" type="button">UPLOAD LOGO</button>
-<button class="admin-button red" id="deleteLogoButton" type="button">DELETE LOGO</button>
-<p id="logoMessage" class="admin-message"></p>
+  <section class="admin-card">
+    <h2>Website Settings</h2>
 
-<hr class="admin-divider">
-<h2>QR Code Upload</h2>
-<div class="admin-field">
-<label for="qrFile">Choose QR Image</label>
-<input id="qrFile" type="file" accept="image/*">
-</div>
-<button class="admin-button" id="uploadQrButton" type="button">UPLOAD QR</button>
-<button class="admin-button red" id="deleteQrButton" type="button">DELETE QR</button>
-<p id="qrMessage" class="admin-message"></p>
-</section>
+    <div class="admin-field">
+      <label for="websiteName">Website Name</label>
+      <input id="websiteName" type="text">
+    </div>
 
-<section class="admin-card">
-<h2 id="memberFormHeading">Add New Member</h2>
-<input id="memberEditId" type="hidden">
+    <div class="admin-field">
+      <label for="whatsappNumber">WhatsApp Number</label>
+      <input id="whatsappNumber" type="tel"
+        placeholder="Country code + number">
+    </div>
 
-<div class="admin-grid">
-<div class="admin-field">
-<label for="memberName">Member Name *</label>
-<input id="memberName" type="text">
-</div>
-<div class="admin-field">
-<label for="memberId">Member ID *</label>
-<input id="memberId" type="text">
-</div>
-<div class="admin-field">
-<label for="memberTicket">Ticket Number *</label>
-<input id="memberTicket" type="text">
-</div>
-<div class="admin-field">
-<label for="memberMobile">Registered Mobile Number</label>
-<input id="memberMobile" type="tel">
-</div>
-<div class="admin-field">
-<label for="memberDate">Registration Date</label>
-<input id="memberDate" type="date">
-</div>
-<div class="admin-field">
-<label for="memberPrize">Winning Prize Amount</label>
-<input id="memberPrize" type="text" placeholder="Prize amount">
-</div>
-</div>
+    <div class="admin-field">
+      <label for="websiteNotice">Website Notice</label>
+      <textarea id="websiteNotice"></textarea>
+    </div>
 
-<div class="admin-field">
-<label for="memberPrizeDetails">Prize Details</label>
-<textarea id="memberPrizeDetails"></textarea>
-</div>
+    <button class="admin-button gold" id="saveSettingsButton" type="button">
+      SAVE SETTINGS
+    </button>
+    <p class="admin-message" id="settingsMessage"></p>
 
-<div class="admin-field">
-<label for="memberPhoto">Member Photo Upload</label>
-<input id="memberPhoto" type="file" accept="image/*">
-</div>
+    <hr class="admin-divider">
 
-<div class="admin-field">
-<label for="memberVerified">Member Verification Status</label>
-<select id="memberVerified">
-<option value="false">Unverified</option>
-<option value="true">Verified</option>
-</select>
-</div>
+    <h2>Website Logo Upload</h2>
+    <div class="admin-field">
+      <label for="logoFile">Choose Logo</label>
+      <input id="logoFile" type="file" accept="image/*">
+    </div>
+    <button class="admin-button" id="uploadLogoButton" type="button">
+      UPLOAD LOGO
+    </button>
+    <button class="admin-button red" id="deleteLogoButton" type="button">
+      DELETE LOGO
+    </button>
+    <p id="logoMessage" class="admin-message"></p>
 
-<button class="admin-button gold" id="saveMemberButton" type="button">SAVE MEMBER</button>
-<button class="admin-button gray" id="cancelEditButton" type="button">CANCEL EDIT</button>
-<p id="memberMessage" class="admin-message"></p>
-</section>
+    <hr class="admin-divider">
 
-<section class="admin-card">
-<h2>Manage Members / Verify Members</h2>
-<p>Here you can verify, unverify or delete members.</p>
-<div id="membersList" class="admin-list">Loading members...</div>
-</section>
+    <h2>QR Code Upload</h2>
+    <div class="admin-field">
+      <label for="qrFile">Choose QR Image</label>
+      <input id="qrFile" type="file" accept="image/*">
+    </div>
+    <button class="admin-button" id="uploadQrButton" type="button">
+      UPLOAD QR
+    </button>
+    <button class="admin-button red" id="deleteQrButton" type="button">
+      DELETE QR
+    </button>
+    <p id="qrMessage" class="admin-message"></p>
+  </section>
 
-<section class="admin-card">
-<h2>Add Lottery Number to Archive</h2>
-<div class="admin-grid">
-<div class="admin-field">
-<label for="archiveNumber">Lottery Number</label>
-<input id="archiveNumber" type="text">
-</div>
-<div class="admin-field">
-<label for="archiveTitle">Lottery Title</label>
-<input id="archiveTitle" type="text">
-</div>
-<div class="admin-field">
-<label for="archiveDate">Date</label>
-<input id="archiveDate" type="date">
-</div>
-</div>
-<button class="admin-button gold" id="saveNumberButton" type="button">ADD NUMBER</button>
-<p id="numberMessage" class="admin-message"></p>
-<hr class="admin-divider">
-<h2>Archived Numbers</h2>
-<div id="numbersList" class="admin-list"></div>
-</section>
+  <!-- Member form: all existing IDs retained -->
+  <section class="admin-card">
+    <form id="memberForm">
+      <h2 id="memberFormHeading">Add New Member</h2>
+      <input id="memberEditId" type="hidden">
 
-<section class="admin-card">
-<h2>Add Latest Lottery Result</h2>
-<div class="admin-grid">
-<div class="admin-field">
-<label for="resultTitle">Result Title</label>
-<input id="resultTitle" type="text">
-</div>
-<div class="admin-field">
-<label for="resultNumber">Winning Number</label>
-<input id="resultNumber" type="text">
-</div>
-<div class="admin-field">
-<label for="resultDate">Result Date</label>
-<input id="resultDate" type="date">
-</div>
-<div class="admin-field">
-<label for="resultSource">Source / Reference</label>
-<input id="resultSource" type="text">
-</div>
-</div>
-<button class="admin-button gold" id="saveResultButton" type="button">PUBLISH RESULT</button>
-<p id="resultMessage" class="admin-message"></p>
-<hr class="admin-divider">
-<h2>Published Results</h2>
-<div id="resultsList" class="admin-list"></div>
-</section>
+      <div class="admin-grid">
+        <div class="admin-field">
+          <label for="memberName">Member Name *</label>
+          <input id="memberName" type="text" required>
+        </div>
+
+        <div class="admin-field">
+          <label for="memberId">Member ID *</label>
+          <input id="memberId" type="text" required>
+        </div>
+
+        <div class="admin-field">
+          <label for="memberTicket">Ticket Number *</label>
+          <input id="memberTicket" type="text" required>
+        </div>
+
+        <div class="admin-field">
+          <label for="memberMobile">Registered Mobile Number *</label>
+          <input id="memberMobile" type="tel" required>
+        </div>
+
+        <div class="admin-field">
+          <label for="memberDate">Registration Date</label>
+          <input id="memberDate" type="date">
+        </div>
+
+        <div class="admin-field">
+          <label for="memberPrize">Winning Prize Amount</label>
+          <input id="memberPrize" type="text"
+            placeholder="Prize amount">
+        </div>
+      </div>
+
+      <div class="admin-field">
+        <label for="memberPrizeDetails">Prize Details</label>
+        <textarea id="memberPrizeDetails"></textarea>
+      </div>
+
+      <div class="admin-field">
+        <label for="memberPhoto">Member Photo Upload</label>
+        <input id="memberPhoto" type="file" accept="image/*">
+      </div>
+
+      <div class="admin-field">
+        <label for="memberVerified">Member Verification Status</label>
+        <select id="memberVerified">
+          <option value="false">Unverified</option>
+          <option value="true">Verified</option>
+        </select>
+      </div>
+
+      <button class="admin-button gold" id="saveMemberButton" type="submit">
+        SAVE MEMBER
+      </button>
+
+      <button class="admin-button gray" id="cancelEditButton" type="button">
+        CANCEL EDIT
+      </button>
+
+      <p id="memberMessage" class="admin-message"></p>
+    </form>
+  </section>
+
+  <section class="admin-card">
+    <h2>Manage Members / Verify Members</h2>
+    <p>Members appear below. You can edit, verify, unverify or delete them.</p>
+    <div id="membersList" class="admin-list">
+      Loading members...
+    </div>
+  </section>
+
+  <section class="admin-card">
+    <h2>Add Lottery Number to Archive</h2>
+
+    <div class="admin-grid">
+      <div class="admin-field">
+        <label for="archiveNumber">Lottery Number</label>
+        <input id="archiveNumber" type="text">
+      </div>
+
+      <div class="admin-field">
+        <label for="archiveTitle">Lottery Title</label>
+        <input id="archiveTitle" type="text">
+      </div>
+
+      <div class="admin-field">
+        <label for="archiveDate">Date</label>
+        <input id="archiveDate" type="date">
+      </div>
+    </div>
+
+    <button class="admin-button gold" id="saveNumberButton" type="button">
+      ADD NUMBER
+    </button>
+
+    <p id="numberMessage" class="admin-message"></p>
+
+    <hr class="admin-divider">
+
+    <h2>Archived Numbers</h2>
+    <div id="numbersList" class="admin-list"></div>
+  </section>
+
+  <section class="admin-card">
+    <h2>Add Latest Lottery Result</h2>
+
+    <div class="admin-grid">
+      <div class="admin-field">
+        <label for="resultTitle">Result Title</label>
+        <input id="resultTitle" type="text">
+      </div>
+
+      <div class="admin-field">
+        <label for="resultNumber">Winning Number</label>
+        <input id="resultNumber" type="text">
+      </div>
+
+      <div class="admin-field">
+        <label for="resultDate">Result Date</label>
+        <input id="resultDate" type="date">
+      </div>
+
+      <div class="admin-field">
+        <label for="resultSource">Source / Reference</label>
+        <input id="resultSource" type="text">
+      </div>
+    </div>
+
+    <button class="admin-button gold" id="saveResultButton" type="button">
+      PUBLISH RESULT
+    </button>
+
+    <p id="resultMessage" class="admin-message"></p>
+
+    <hr class="admin-divider">
+
+    <h2>Published Results</h2>
+    <div id="resultsList" class="admin-list"></div>
+  </section>
 
 </section>
 </main>
 
-<footer>
-<p>Independent Kerala Lottery Information Portal</p>
-<a href="/">Back to Website</a>
+<a id="adminWhatsappLink" class="admin-whatsapp"
+   href="#" target="_blank" rel="noopener"
+   aria-label="Contact on WhatsApp">
+  <span>☎</span>
+  <small>WHATSAPP</small>
+</a>
+
+<footer class="admin-footer">
+  <p>Independent Kerala Lottery Information Portal</p>
+  <a href="/">Back to Website</a>
 </footer>
 
-<script src="/admin.js"></script>
+<script src="/admin.js" defer></script>
 </body>
 </html>
