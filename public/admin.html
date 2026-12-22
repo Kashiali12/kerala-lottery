@@ -3,275 +3,231 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#075c3b">
-  <title>Admin Panel - Kerala Lottery Information</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Panel - Kerala Lottery</title>
   <link rel="stylesheet" href="/style.css">
+  <style>
+    body { background:#f4f6f2; }
+    .admin-wrap { max-width:1000px; margin:30px auto; padding:16px; }
+    .admin-top { background:#123f2d; color:white; padding:22px; border-radius:12px; margin-bottom:20px; }
+    .admin-top h1 { font-size:25px; }
+    .admin-card { background:white; padding:22px; border-radius:12px; margin-bottom:20px; box-shadow:0 5px 20px #0000000c; }
+    .admin-card h2 { color:#123f2d; margin-bottom:15px; font-size:21px; }
+    .admin-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
+    .admin-field { margin-bottom:13px; }
+    .admin-field label { display:block; font-weight:700; margin-bottom:5px; font-size:13px; }
+    .admin-field input, .admin-field select, .admin-field textarea {
+      width:100%; padding:12px; border:1px solid #d9e0d9; border-radius:7px; background:white;
+    }
+    .admin-field textarea { min-height:75px; resize:vertical; }
+    .admin-button { border:0; border-radius:7px; padding:12px 18px; background:#123f2d; color:white; font-weight:700; cursor:pointer; margin:4px 4px 4px 0; }
+    .admin-button.gold { background:#d6ad55; color:#202820; }
+    .admin-button.red { background:#b42318; }
+    .admin-button.gray { background:#647067; }
+    .admin-message { margin-top:12px; font-weight:700; font-size:14px; }
+    .admin-list { display:grid; gap:10px; }
+    .admin-item { border:1px solid #e2e8e2; padding:14px; border-radius:9px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+    .admin-item strong { color:#123f2d; }
+    .admin-item small { display:block; color:#68736b; }
+    .admin-hidden { display:none !important; }
+    .admin-status { font-weight:800; font-size:12px; }
+    .admin-status.yes { color:#13763a; }
+    .admin-status.no { color:#b42318; }
+    .admin-divider { border:0; border-top:1px solid #e5e9e4; margin:18px 0; }
+    @media(max-width:600px) { .admin-wrap { margin:15px auto; padding:10px; } .admin-card { padding:16px; } }
+  </style>
 </head>
-<body class="admin-body">
+<body>
 
-  <header class="admin-header">
-    <div class="container">
-      <div>
-        <h2>Kerala Lottery Admin</h2>
-        <small>Website Management Dashboard</small>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">KL</div>
+      <div class="header-title">
+        <h1>KERALA LOTTERY</h1>
+        <p>ADMINISTRATION PANEL</p>
       </div>
-      <a href="/" class="btn btn-secondary btn-small">View Website</a>
     </div>
   </header>
 
-  <main class="container admin-main">
+  <main class="admin-wrap">
 
-    <!-- LOGIN SECTION -->
-    <section id="loginSection" class="admin-panel">
+    <section class="admin-card" id="loginSection">
       <h2>Admin Login</h2>
       <p>Enter your administrator password to continue.</p>
-
-      <form id="loginForm">
-        <div style="margin-top:16px;">
-          <label for="adminPassword">Admin Password</label>
-          <input
-            id="adminPassword"
-            type="password"
-            placeholder="Enter admin password"
-            autocomplete="current-password"
-            required
-          >
-        </div>
-
-        <div class="admin-actions">
-          <button type="submit" class="btn btn-primary">Login</button>
-        </div>
-
-        <p id="loginMessage" class="admin-status" aria-live="polite"></p>
-      </form>
+      <div class="admin-field">
+        <label for="adminPassword">Admin Password</label>
+        <input id="adminPassword" type="password" placeholder="Enter admin password" autocomplete="current-password">
+      </div>
+      <button class="admin-button" id="loginButton" type="button">LOGIN</button>
+      <p class="admin-message" id="loginMessage"></p>
     </section>
 
-    <!-- DASHBOARD -->
-    <section id="dashboardSection" hidden>
+    <section id="dashboard" class="admin-hidden">
 
-      <div class="admin-panel">
-        <h2>Dashboard</h2>
-        <p>Manage your public website from this private admin panel.</p>
-
-        <div class="admin-actions">
-          <button id="refreshButton" class="btn btn-secondary" type="button">
-            Refresh Data
-          </button>
-          <button id="logoutButton" class="btn btn-danger" type="button">
-            Logout
-          </button>
-        </div>
-
-        <p id="adminMessage" class="admin-status" aria-live="polite"></p>
+      <div class="admin-top">
+        <h1>Website Admin Dashboard</h1>
+        <p>Manage members, verification, website settings and results.</p>
+        <button class="admin-button gold" id="logoutButton" type="button">LOG OUT</button>
       </div>
 
-      <!-- WEBSITE SETTINGS -->
-      <section class="admin-panel">
+      <section class="admin-card">
         <h2>Website Settings</h2>
+        <div class="admin-field">
+          <label for="websiteName">Website Name</label>
+          <input id="websiteName" type="text" placeholder="KERALA LOTTERY">
+        </div>
+        <div class="admin-field">
+          <label for="whatsappNumber">WhatsApp Number (with country code)</label>
+          <input id="whatsappNumber" type="tel" placeholder="Example: 919876543210">
+        </div>
+        <div class="admin-field">
+          <label for="websiteNotice">Website Notice</label>
+          <textarea id="websiteNotice" placeholder="Optional website notice"></textarea>
+        </div>
+        <button class="admin-button" id="saveSettingsButton" type="button">SAVE SETTINGS</button>
+        <p class="admin-message" id="settingsMessage"></p>
 
-        <form id="settingsForm" class="admin-form">
-          <div class="form-full">
-            <label for="websiteName">Website Name</label>
-            <input id="websiteName" maxlength="100" required>
-          </div>
+        <hr class="admin-divider">
 
-          <div>
-            <label for="logoLetter">Logo Letters</label>
-            <input id="logoLetter" maxlength="5" placeholder="KL">
-          </div>
-
-          <div>
-            <label for="whatsappNumber">WhatsApp Number</label>
-            <input
-              id="whatsappNumber"
-              type="tel"
-              maxlength="20"
-              placeholder="Country code + number"
-            >
-          </div>
-
-          <div class="form-full">
-            <label for="websiteNotice">Website Notice</label>
-            <textarea
-              id="websiteNotice"
-              rows="3"
-              maxlength="500"
-            ></textarea>
-          </div>
-
-          <div class="form-full admin-actions">
-            <button type="submit" class="btn btn-primary">
-              Save Website Settings
-            </button>
-          </div>
-        </form>
-      </section>
-
-      <!-- LOGO UPLOAD -->
-      <section class="admin-panel">
         <h2>Website Logo</h2>
-        <label for="logoUpload">Choose Logo Image</label>
-        <input
-          id="logoUpload"
-          type="file"
-          accept="image/png,image/jpeg,image/webp,image/gif"
-        >
-        <img id="logoPreview" class="image-preview" alt="Logo Preview" hidden>
-
-        <div class="admin-actions">
-          <button id="uploadLogoButton" class="btn btn-primary" type="button">
-            Upload Logo
-          </button>
-          <button id="deleteLogoButton" class="btn btn-danger" type="button">
-            Remove Logo
-          </button>
+        <div class="admin-field">
+          <label for="logoFile">Upload New Logo</label>
+          <input id="logoFile" type="file" accept="image/*">
         </div>
+        <button class="admin-button" id="uploadLogoButton" type="button">UPLOAD LOGO</button>
+        <button class="admin-button red" id="deleteLogoButton" type="button">DELETE LOGO</button>
+        <p class="admin-message" id="logoMessage"></p>
+
+        <hr class="admin-divider">
+
+        <h2>QR Image</h2>
+        <div class="admin-field">
+          <label for="qrFile">Upload or Change QR Image</label>
+          <input id="qrFile" type="file" accept="image/*">
+        </div>
+        <button class="admin-button" id="uploadQrButton" type="button">UPLOAD QR IMAGE</button>
+        <button class="admin-button red" id="deleteQrButton" type="button">DELETE QR IMAGE</button>
+        <p class="admin-message" id="qrMessage"></p>
       </section>
 
-      <!-- QR UPLOAD -->
-      <section class="admin-panel">
-        <h2>QR Code Image</h2>
-        <p>Upload or replace the QR image displayed on the public website.</p>
+      <section class="admin-card">
+        <h2 id="memberFormHeading">Add New Member</h2>
+        <input id="memberEditId" type="hidden">
 
-        <label for="qrUpload">Choose QR Image</label>
-        <input
-          id="qrUpload"
-          type="file"
-          accept="image/png,image/jpeg,image/webp,image/gif"
-        >
-        <img id="qrPreview" class="image-preview" alt="QR Preview" hidden>
-
-        <div class="admin-actions">
-          <button id="uploadQRButton" class="btn btn-primary" type="button">
-            Upload QR Image
-          </button>
-          <button id="deleteQRButton" class="btn btn-danger" type="button">
-            Remove QR Image
-          </button>
-        </div>
-      </section>
-
-      <!-- MEMBER MANAGEMENT -->
-      <section class="admin-panel">
-        <h2>Member Management</h2>
-        <p>Add members here. A member will appear publicly only after you verify them.</p>
-
-        <form id="memberForm" class="admin-form">
-          <div>
-            <label for="memberName">Member Name</label>
-            <input id="memberName" maxlength="100" required>
+        <div class="admin-grid">
+          <div class="admin-field">
+            <label for="memberName">Member Name *</label>
+            <input id="memberName" type="text" placeholder="Full name">
           </div>
-
-          <div>
-            <label for="memberDate">Date</label>
+          <div class="admin-field">
+            <label for="memberId">Member ID *</label>
+            <input id="memberId" type="text" placeholder="Member ID">
+          </div>
+          <div class="admin-field">
+            <label for="memberTicket">Ticket Number *</label>
+            <input id="memberTicket" type="text" placeholder="Ticket number">
+          </div>
+          <div class="admin-field">
+            <label for="memberMobile">Mobile Number (private)</label>
+            <input id="memberMobile" type="tel" placeholder="Mobile number">
+          </div>
+          <div class="admin-field">
+            <label for="memberDate">Registration Date</label>
             <input id="memberDate" type="date">
           </div>
-
-          <div class="form-full">
-            <label for="memberDetails">Member Details</label>
-            <textarea id="memberDetails" rows="2" maxlength="500"></textarea>
+          <div class="admin-field">
+            <label for="memberPrize">Prize Amount</label>
+            <input id="memberPrize" type="text" placeholder="Only if applicable">
           </div>
+        </div>
 
-          <div class="form-full">
-            <button type="submit" class="btn btn-primary">
-              Add Member
-            </button>
-          </div>
-        </form>
+        <div class="admin-field">
+          <label for="memberPrizeDetails">Prize Details</label>
+          <textarea id="memberPrizeDetails" placeholder="Prize information, if applicable"></textarea>
+        </div>
 
-        <h3>Members List</h3>
-        <div id="adminMembersList" class="admin-list">
-          <p class="empty-state">No members loaded.</p>
+        <div class="admin-field">
+          <label for="memberPhoto">Member Photo</label>
+          <input id="memberPhoto" type="file" accept="image/*">
+        </div>
+
+        <div class="admin-field">
+          <label for="memberVerified">Verification Status</label>
+          <select id="memberVerified">
+            <option value="false">Unverified</option>
+            <option value="true">Verified</option>
+          </select>
+        </div>
+
+        <button class="admin-button gold" id="saveMemberButton" type="button">SAVE MEMBER</button>
+        <button class="admin-button gray" id="cancelEditButton" type="button">CANCEL EDIT</button>
+        <p class="admin-message" id="memberMessage"></p>
+      </section>
+
+      <section class="admin-card">
+        <h2>Manage Members</h2>
+        <div id="membersList" class="admin-list">
+          Loading members...
         </div>
       </section>
 
-      <!-- LOTTERY NUMBERS -->
-      <section class="admin-panel">
-        <h2>Lottery Numbers Management</h2>
-
-        <form id="numberForm" class="admin-form">
-          <div>
-            <label for="numberTitle">Title</label>
-            <input id="numberTitle" maxlength="100" placeholder="Lottery title" required>
+      <section class="admin-card">
+        <h2>Add Lottery Number to Archive</h2>
+        <div class="admin-grid">
+          <div class="admin-field">
+            <label for="archiveNumber">Number</label>
+            <input id="archiveNumber" type="text" placeholder="Lottery number">
           </div>
-
-          <div>
-            <label for="lotteryNumber">Lottery Number</label>
-            <input id="lotteryNumber" maxlength="50" required>
+          <div class="admin-field">
+            <label for="archiveTitle">Title</label>
+            <input id="archiveTitle" type="text" placeholder="Lottery name or description">
           </div>
-
-          <div>
-            <label for="numberDate">Date</label>
-            <input id="numberDate" type="date">
+          <div class="admin-field">
+            <label for="archiveDate">Date</label>
+            <input id="archiveDate" type="date">
           </div>
-
-          <div class="form-full">
-            <button type="submit" class="btn btn-primary">
-              Add Lottery Number
-            </button>
-          </div>
-        </form>
-
-        <h3>Published Numbers</h3>
-        <div id="adminNumbersList" class="admin-list">
-          <p class="empty-state">No numbers loaded.</p>
         </div>
+        <button class="admin-button" id="saveNumberButton" type="button">ADD NUMBER</button>
+        <p class="admin-message" id="numberMessage"></p>
+        <hr class="admin-divider">
+        <h2>Archived Numbers</h2>
+        <div id="numbersList" class="admin-list"></div>
       </section>
 
-      <!-- RESULTS MANAGEMENT -->
-      <section class="admin-panel">
-        <h2>Winning Results Management</h2>
-
-        <form id="resultForm" class="admin-form">
-          <div>
+      <section class="admin-card">
+        <h2>Add Latest Lottery Result</h2>
+        <div class="admin-grid">
+          <div class="admin-field">
             <label for="resultTitle">Result Title</label>
-            <input id="resultTitle" maxlength="100" required>
+            <input id="resultTitle" type="text" placeholder="Lottery result name">
           </div>
-
-          <div>
+          <div class="admin-field">
             <label for="resultNumber">Result Number</label>
-            <input id="resultNumber" maxlength="50" required>
+            <input id="resultNumber" type="text" placeholder="Winning number">
           </div>
-
-          <div>
+          <div class="admin-field">
             <label for="resultDate">Result Date</label>
             <input id="resultDate" type="date">
           </div>
-
-          <div>
-            <label for="resultSource">Official Source / Reference</label>
-            <input
-              id="resultSource"
-              maxlength="300"
-              placeholder="Enter source or reference"
-              required
-            >
+          <div class="admin-field">
+            <label for="resultSource">Source / Reference</label>
+            <input id="resultSource" type="text" placeholder="Optional source">
           </div>
-
-          <div class="form-full">
-            <button type="submit" class="btn btn-primary">
-              Publish Result
-            </button>
-          </div>
-        </form>
-
-        <h3>Published Results</h3>
-        <div id="adminResultsList" class="admin-list">
-          <p class="empty-state">No results loaded.</p>
         </div>
+        <button class="admin-button" id="saveResultButton" type="button">PUBLISH RESULT</button>
+        <p class="admin-message" id="resultMessage"></p>
+        <hr class="admin-divider">
+        <h2>Published Results</h2>
+        <div id="resultsList" class="admin-list"></div>
       </section>
-
-      <div class="admin-panel">
-        <p>
-          Important: Only publish information you have checked against a reliable
-          source. This is an independent information website, not an official
-          Kerala Government website.
-        </p>
-      </div>
 
     </section>
   </main>
+
+  <footer class="site-footer">
+    <p>Independent information portal. Not an official Government of Kerala website.</p>
+    <a href="/">Back to Website</a>
+  </footer>
 
   <script src="/admin.js"></script>
 </body>
