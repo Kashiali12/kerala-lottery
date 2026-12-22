@@ -1,232 +1,502 @@
 
-const $ = id => document.getElementById(id);
+"use strict";
 
-let results = [];
-let members = [];
+document.addEventListener("DOMContentLoaded", () => {
+  const $ = (id) => document.getElementById(id);
 
-async function api(url, options = {}) {
-  const response = await fetch(url, {
-    ...options,
-    headers: {
-      'Content-Type': 'application/json',
-      ...(options.headers || {})
+  let members = [];
+  let numbers = [];
+  let results = [];
+  let settings = {};
+
+  const loginSection = $("loginSection");
+  const dashboardSection = $("dashboardSection");
+
+  function showMessage(id, message, success = true) {
+    const element = $(id);
+    if (!element) return;
+
+    element.textContent = message;
+    element.style.color = success ? "#087442" : "#b93838";
+  }
+
+  async function api(url, options = {}) {
+    const response = await fetch(url, {
+      ...options,
+      credentials: "same-origin",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        ...(options.headers || {})
+      }
+    });
+
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      if (response.status === 401) {
+        showDashboard(false);
+      }
+
+      throw new Error(data.message || "Request failed.");
     }
-  });
 
-  const data = await response.json();
-
-  if (!response.ok) {
-    throw new Error(data.error || 'Something went wrong');
+    return data;
   }
 
-  return data;
-}
+  function showDashboard(loggedIn) {
+    if (loginSection) loginSection.hidden = loggedIn;
+    if (dashboardSection) dashboardSection.hidden = !loggedIn;
+  }
 
-async function start() {
-  try {
-    const status = await api('/api/admin/status');
+  function createButton(text, className, callback) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = className;
+    button.textContent = text;
+    button.addEventListener("click", callback);
+    return button;
+  }
 
-    if (status.loggedIn) {
-      showDashboard();
+  function createItem(title, details, actions) {
+    const item = document.createElement("div");
+    item.className = "admin-item";
+
+    const info = document.createElement("div");
+    const heading = document.createElement("strong");
+    heading.textContent = title;
+
+    const description = document.createElement("p");
+    description.textContent = details || "";
+
+    info.append(heading, description);
+
+    const buttons = document.createElement("div");
+    buttons.className = "admin-actions";
+
+    actions.forEach((button) => buttons.appendChild(button));
+
+    item.append(info, buttons);
+    return item;
+  }
+
+  function renderList(id, items, emptyText, renderer) {
+    const container = $(id);
+    if (!container) return;
+
+    container.replaceChildren();
+
+    if (!items.length) {
+      const empty = document.createElement("p");
+      empty.className = "empty-state";
+      empty.textContent = emptyText;
+      container.appendChild(empty);
+      return;
     }
-  } catch (error) {
-    console.log(error);
-  }
-}
 
-function showDashboard() {
-  $('loginBox').hidden = true;
-  $('dashboard').hidden = false;
-  loadAdminData();
-}
-
-$('loginForm').addEventListener('submit', async event => {
-  event.preventDefault();
-
-  try {
-    await api('/api/login', {
-      method: 'POST',
-      body: JSON.stringify({
-        password: $('password').value
-      })
+    items.forEach((item) => {
+      container.appendChild(renderer(item));
     });
-
-    $('password').value = '';
-    showDashboard();
-
-  } catch (error) {
-    $('loginMessage').textContent = error.message;
   }
-});
 
-$('logout').onclick = async () => {
-  await api('/api/logout', {
-    method: 'POST'
-  });
+  // Load admin information
+  async function loadAdmin() {
+    try {
+      const data = await api("/api/admin");
 
-  location.reload();
-};
+      settings = data.settings || {};
+      members = Array.isArray(data.members) ? data.members : [];
+      numbers = Array.isArray(data.numbers) ? data.numbers : [];
+      results = Array.isArray(data.results) ? data.results : [];
 
-async function loadAdminData() {
-  const data = await api('/api/site');
+      $("websiteName").value = settings.websiteName || "";
+      $("logoLetter").value = settings.logoLetter || "KL";
+      $("whatsappNumber").value = settings.whatsapp || "";
+      $("websiteNotice").value = settings.notice || "";
 
-  $('title').value = data.siteTitle;
-  $('logoText').value = data.logoText;
-  $('whatsapp').value = data.whatsapp;
-  $('notice').value = data.notice;
+      if (settings.logo) {
+        $("logoPreview").src = settings.logo;
+        $("logoPreview").hidden = false;
+      } else {
+        $("logoPreview").hidden = true;
+      }
 
-  results = data.results || [];
-  members = data.members || [];
+      if (settings.qrCode) {
+        $("qrPreview").src = settings.qrCode;
+        $("qrPreview").hidden = false;
+      } else {
+        $("qrPreview").hidden = true;
+      }
 
-  renderResults();
-  renderMembers();
-}
-
-$('siteForm').addEventListener('submit', async event => {
-  event.preventDefault();
-
-  try {
-    await api('/api/admin/site', {
-      method: 'PUT',
-      body: JSON.stringify({
-        siteTitle: $('title').value,
-        logoText: $('logoText').value,
-        whatsapp: $('whatsapp').value,
-        notice: $('notice').value
-      })
-    });
-
-    $('siteMessage').textContent = 'Settings saved.';
-
-  } catch (error) {
-    $('siteMessage').textContent = error.message;
-  }
-});
-
-function renderResults() {
-  const root = $('resultEditor');
-  root.innerHTML = '';
-
-  results.forEach((item, index) => {
-    const row = document.createElement('div');
-    row.className = 'editor-row';
-
-    const title = document.createElement('input');
-    title.placeholder = 'Draw / Heading';
-    title.value = item.draw;
-
-    const date = document.createElement('input');
-    date.placeholder = 'Date';
-    date.value = item.date;
-
-    const details = document.createElement('input');
-    details.placeholder = 'Details';
-    details.value = item.details;
-
-    const remove = document.createElement('button');
-    remove.type = 'button';
-    remove.className = 'remove';
-    remove.textContent = 'Remove';
-
-    title.oninput = () => item.draw = title.value;
-    date.oninput = () => item.date = date.value;
-    details.oninput = () => item.details = details.value;
-
-    remove.onclick = () => {
-      results.splice(index, 1);
-      renderResults();
-    };
-
-    row.append(title, date, details, remove);
-    root.append(row);
-  });
-}
-
-$('addResult').onclick = () => {
-  results.push({
-    draw: '',
-    date: '',
-    details: '',
-    source: ''
-  });
-
-  renderResults();
-};
-
-$('saveResults').onclick = async () => {
-  try {
-    await api('/api/admin/results', {
-      method: 'PUT',
-      body: JSON.stringify({ results })
-    });
-
-    $('resultMessage').textContent = 'Results saved.';
-
-  } catch (error) {
-    $('resultMessage').textContent = error.message;
-  }
-};
-
-function renderMembers() {
-  const root = $('memberEditor');
-  root.innerHTML = '';
-
-  members.forEach((member, index) => {
-    const row = document.createElement('div');
-    row.className = 'member-row';
-
-    const name = document.createElement('input');
-    name.placeholder = 'Member name';
-    name.value = member.name;
-
-    const status = document.createElement('select');
-
-    status.innerHTML = `
-      <option value="pending">Pending</option>
-      <option value="verified">Verified</option>
-    `;
-
-    status.value = member.status;
-
-    const remove = document.createElement('button');
-    remove.type = 'button';
-    remove.className = 'remove';
-    remove.textContent = 'Remove';
-
-    name.oninput = () => member.name = name.value;
-    status.onchange = () => member.status = status.value;
-
-    remove.onclick = () => {
-      members.splice(index, 1);
       renderMembers();
+      renderNumbers();
+      renderResults();
+
+      showDashboard(true);
+      showMessage("adminMessage", "Dashboard loaded successfully.");
+
+    } catch (error) {
+      showDashboard(false);
+      showMessage("loginMessage", error.message, false);
+    }
+  }
+
+  // Login
+  $("loginForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const password = $("adminPassword").value;
+
+    try {
+      await api("/api/login", {
+        method: "POST",
+        body: JSON.stringify({ password })
+      });
+
+      $("adminPassword").value = "";
+      showMessage("loginMessage", "Login successful.");
+      await loadAdmin();
+
+    } catch (error) {
+      showMessage("loginMessage", error.message, false);
+    }
+  });
+
+  // Logout
+  $("logoutButton").addEventListener("click", async () => {
+    try {
+      await api("/api/logout", { method: "POST" });
+      showDashboard(false);
+      showMessage("loginMessage", "You have logged out.");
+    } catch (error) {
+      showMessage("adminMessage", error.message, false);
+    }
+  });
+
+  // Refresh
+  $("refreshButton").addEventListener("click", loadAdmin);
+
+  // Save website settings
+  $("settingsForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const updatedSettings = {
+      websiteName: $("websiteName").value.trim(),
+      logoLetter: $("logoLetter").value.trim() || "KL",
+      whatsapp: $("whatsappNumber").value.trim(),
+      notice: $("websiteNotice").value.trim()
     };
 
-    row.append(name, status, remove);
-    root.append(row);
+    try {
+      await api("/api/settings", {
+        method: "PUT",
+        body: JSON.stringify(updatedSettings)
+      });
+
+      showMessage("adminMessage", "Website settings saved.");
+      await loadAdmin();
+
+    } catch (error) {
+      showMessage("adminMessage", error.message, false);
+    }
   });
-}
 
-$('addMember').onclick = () => {
-  members.push({
-    name: '',
-    status: 'pending'
-  });
+  // Convert selected image to base64
+  function readImage(input) {
+    return new Promise((resolve, reject) => {
+      const file = input.files && input.files[0];
 
-  renderMembers();
-};
+      if (!file) {
+        reject(new Error("Please select an image first."));
+        return;
+      }
 
-$('saveMembers').onclick = async () => {
-  try {
-    await api('/api/admin/members', {
-      method: 'PUT',
-      body: JSON.stringify({ members })
+      const allowed = [
+        "image/png",
+        "image/jpeg",
+        "image/webp",
+        "image/gif"
+      ];
+
+      if (!allowed.includes(file.type)) {
+        reject(new Error("Please select a PNG, JPG, WEBP or GIF image."));
+        return;
+      }
+
+      if (file.size > 5 * 1024 * 1024) {
+        reject(new Error("Image must be smaller than 5 MB."));
+        return;
+      }
+
+      const reader = new FileReader();
+
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = () => reject(new Error("Image could not be read."));
+
+      reader.readAsDataURL(file);
     });
-
-    $('memberMessage').textContent = 'Members saved.';
-
-  } catch (error) {
-    $('memberMessage').textContent = error.message;
   }
-};
 
-start();
+  async function uploadImage(type, inputId, previewId) {
+    try {
+      const image = await readImage($(inputId));
+
+      await api("/api/image/" + type, {
+        method: "PUT",
+        body: JSON.stringify({ image })
+      });
+
+      $(previewId).src = image;
+      $(previewId).hidden = false;
+      $(inputId).value = "";
+
+      showMessage("adminMessage", "Image uploaded successfully.");
+
+    } catch (error) {
+      showMessage("adminMessage", error.message, false);
+    }
+  }
+
+  async function deleteImage(type, previewId) {
+    if (!confirm("Are you sure you want to remove this image?")) return;
+
+    try {
+      await api("/api/image/" + type, {
+        method: "DELETE"
+      });
+
+      $(previewId).removeAttribute("src");
+      $(previewId).hidden = true;
+
+      showMessage("adminMessage", "Image removed successfully.");
+
+    } catch (error) {
+      showMessage("adminMessage", error.message, false);
+    }
+  }
+
+  $("uploadLogoButton").addEventListener("click", () => {
+    uploadImage("logo", "logoUpload", "logoPreview");
+  });
+
+  $("deleteLogoButton").addEventListener("click", () => {
+    deleteImage("logo", "logoPreview");
+  });
+
+  $("uploadQRButton").addEventListener("click", () => {
+    uploadImage("qrCode", "qrUpload", "qrPreview");
+  });
+
+  $("deleteQRButton").addEventListener("click", () => {
+    deleteImage("qrCode", "qrPreview");
+  });
+
+  // Members
+  $("memberForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const member = {
+      name: $("memberName").value.trim(),
+      details: $("memberDetails").value.trim(),
+      date: $("memberDate").value
+    };
+
+    try {
+      await api("/api/members", {
+        method: "POST",
+        body: JSON.stringify(member)
+      });
+
+      $("memberForm").reset();
+      showMessage("adminMessage", "Member added. Verify them before public display.");
+      await loadAdmin();
+
+    } catch (error) {
+      showMessage("adminMessage", error.message, false);
+    }
+  });
+
+  function renderMembers() {
+    renderList(
+      "adminMembersList",
+      members,
+      "No members added yet.",
+      (member) => {
+        const verifyButton = createButton(
+          member.verified ? "Unverify" : "Verify Member",
+          "btn btn-secondary btn-small",
+          async () => {
+            try {
+              await api("/api/members/" + encodeURIComponent(member.id), {
+                method: "PATCH",
+                body: JSON.stringify({
+                  verified: !member.verified
+                })
+              });
+
+              showMessage("adminMessage", "Member status updated.");
+              await loadAdmin();
+
+            } catch (error) {
+              showMessage("adminMessage", error.message, false);
+            }
+          }
+        );
+
+        const deleteButton = createButton(
+          "Delete",
+          "btn btn-danger btn-small",
+          async () => {
+            if (!confirm("Delete this member?")) return;
+
+            try {
+              await api("/api/members/" + encodeURIComponent(member.id), {
+                method: "DELETE"
+              });
+
+              showMessage("adminMessage", "Member deleted.");
+              await loadAdmin();
+
+            } catch (error) {
+              showMessage("adminMessage", error.message, false);
+            }
+          }
+        );
+
+        return createItem(
+          member.name || "Member",
+          (member.details || "") +
+          " | " +
+          (member.verified ? "Verified" : "Not verified"),
+          [verifyButton, deleteButton]
+        );
+      }
+    );
+  }
+
+  // Lottery numbers
+  $("numberForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const numberData = {
+      title: $("numberTitle").value.trim(),
+      number: $("lotteryNumber").value.trim(),
+      date: $("numberDate").value
+    };
+
+    try {
+      await api("/api/numbers", {
+        method: "POST",
+        body: JSON.stringify(numberData)
+      });
+
+      $("numberForm").reset();
+      showMessage("adminMessage", "Lottery number added.");
+      await loadAdmin();
+
+    } catch (error) {
+      showMessage("adminMessage", error.message, false);
+    }
+  });
+
+  function renderNumbers() {
+    renderList(
+      "adminNumbersList",
+      numbers,
+      "No lottery numbers added yet.",
+      (item) => {
+        const deleteButton = createButton(
+          "Delete",
+          "btn btn-danger btn-small",
+          async () => {
+            if (!confirm("Delete this lottery number?")) return;
+
+            try {
+              await api("/api/numbers/" + encodeURIComponent(item.id), {
+                method: "DELETE"
+              });
+
+              showMessage("adminMessage", "Lottery number deleted.");
+              await loadAdmin();
+
+            } catch (error) {
+              showMessage("adminMessage", error.message, false);
+            }
+          }
+        );
+
+        return createItem(
+          item.title || "Lottery Number",
+          "Number: " + (item.number || "") + " | " + (item.date || ""),
+          [deleteButton]
+        );
+      }
+    );
+  }
+
+  // Winning results
+  $("resultForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const resultData = {
+      title: $("resultTitle").value.trim(),
+      number: $("resultNumber").value.trim(),
+      date: $("resultDate").value,
+      source: $("resultSource").value.trim()
+    };
+
+    try {
+      await api("/api/results", {
+        method: "POST",
+        body: JSON.stringify(resultData)
+      });
+
+      $("resultForm").reset();
+      showMessage("adminMessage", "Result published.");
+      await loadAdmin();
+
+    } catch (error) {
+      showMessage("adminMessage", error.message, false);
+    }
+  });
+
+  function renderResults() {
+    renderList(
+      "adminResultsList",
+      results,
+      "No results published yet.",
+      (item) => {
+        const deleteButton = createButton(
+          "Delete",
+          "btn btn-danger btn-small",
+          async () => {
+            if (!confirm("Delete this result?")) return;
+
+            try {
+              await api("/api/results/" + encodeURIComponent(item.id), {
+                method: "DELETE"
+              });
+
+              showMessage("adminMessage", "Result deleted.");
+              await loadAdmin();
+
+            } catch (error) {
+              showMessage("adminMessage", error.message, false);
+            }
+          }
+        );
+
+        return createItem(
+          item.title || "Lottery Result",
+          "Number: " + (item.number || "") +
+          " | Date: " + (item.date || "") +
+          " | Source: " + (item.source || ""),
+          [deleteButton]
+        );
+      }
+    );
+  }
+
+  // Check existing login session
+  loadAdmin();
+});
