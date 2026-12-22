@@ -7,11 +7,9 @@ const { Pool } = require("pg");
 const path = require("path");
 
 const app = express();
-
 app.set("trust proxy", 1);
-app.use(helmet({
-  contentSecurityPolicy: false
-}));
+
+app.use(helmet({ contentSecurityPolicy: false }));
 app.use(express.json({ limit: "12mb" }));
 app.use(cookieParser());
 
@@ -32,17 +30,15 @@ const pool = new Pool({
     : { rejectUnauthorized: false }
 });
 
+// Admin session
 function sign(value) {
-  return crypto
-    .createHmac("sha256", SESSION_SECRET)
-    .update(value)
-    .digest("hex");
+  return crypto.createHmac("sha256", SESSION_SECRET)
+    .update(value).digest("hex");
 }
 
 function createToken() {
-  const expires = Date.now() + 1000 * 60 * 60 * 12;
-  const value = String(expires);
-  return value + "." + sign(value);
+  const expires = String(Date.now() + 12 * 60 * 60 * 1000);
+  return expires + "." + sign(expires);
 }
 
 function validToken(token) {
@@ -52,15 +48,16 @@ function validToken(token) {
   if (parts.length !== 2) return false;
 
   const [expires, signature] = parts;
-  if (!/^\d+$/.test(expires)) return false;
-  if (Number(expires) < Date.now()) return false;
+  if (!/^\d+$/.test(expires) || Number(expires) < Date.now()) {
+    return false;
+  }
 
   const expected = sign(expires);
+  const actualBuffer = Buffer.from(signature);
+  const expectedBuffer = Buffer.from(expected);
 
-  return crypto.timingSafeEqual(
-    Buffer.from(signature),
-    Buffer.from(expected)
-  );
+  if (actualBuffer.length !== expectedBuffer.length) return false;
+  return crypto.timingSafeEqual(actualBuffer, expectedBuffer);
 }
 
 function requireAdmin(req, res, next) {
@@ -70,10 +67,10 @@ function requireAdmin(req, res, next) {
       message: "Please login again"
     });
   }
-
   next();
 }
 
+// Database
 async function initDatabase() {
   await pool.query(`
     CREATE TABLE IF NOT EXISTS site_data (
@@ -110,7 +107,6 @@ async function getData(key) {
     "SELECT value FROM site_data WHERE key = $1",
     [key]
   );
-
   return result.rows[0]?.value;
 }
 
@@ -129,11 +125,29 @@ function cleanText(value, max = 500) {
   return value.trim().slice(0, max);
 }
 
-function validImage(value) {
-  if (typeof value !== "string") return false;
-  if (value.length > 8 * 1024 * 1024) return false;
+function normalizeTicket(value) {
+  return cleanText(value, 50).replace(/\s+/g, "").toUpperCase();
+}
 
-  return /^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(value);
+function validImage(value) {
+  return typeof value === "string" &&
+    value.length <= 8 * 1024 * 1024 &&
+    /^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(value);
+}
+
+// Public profile: never reveal mobile number
+function publicMember(member) {
+  return {
+    id: member.id,
+    name: member.name,
+    memberId: member.memberId,
+    ticketNumber: member.ticketNumber,
+    photo: member.photo,
+    registrationDate: member.registrationDate,
+    verified: member.verified === true,
+    prizeAmount: member.prizeAmount,
+    prizeDetails: member.prizeDetails
+  };
 }
 
 // Health check
@@ -158,13 +172,55 @@ app.get("/api/public", async (req, res) => {
 
     res.json({
       settings,
-      members: members.filter(m => m.verified === true),
-      numbers,
-      results
+      members: (members || [])
+        .filter(m => m.verified === true)
+        .map(publicMember),
+      numbers: numbers || [],
+      results: results || []
     });
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: "Could not load website data" });
+  }
+});
+
+// Check ticket number against VERIFIED members
+app.get("/api/ticket-check", async (req, res) => {
+  const ticket = normalizeTicket(req.query.number);
+
+  if (!ticket) {
+    return res.status(400).json({
+      found: false,
+      message: "Please enter a ticket number."
+    });
+  }
+
+  try {
+    const members = await getData("members") || [];
+
+    const member = members.find(m =>
+      normalizeTicket(m.ticketNumber) === ticket &&
+      m.verified === true
+    );
+
+    if (!member) {
+      return res.json({
+        found: false,
+        message: "This member is not verified or the ticket number was not found."
+      });
+    }
+
+    return res.json({
+      found: true,
+      message: "Verified member found.",
+      member: publicMember(member)
+    });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({
+      found: false,
+      message: "Ticket check is unavailable."
+    });
   }
 });
 
@@ -199,6 +255,7 @@ app.post("/api/logout", (req, res) => {
   res.json({ success: true });
 });
 
+// Admin data
 app.get("/api/admin", requireAdmin, async (req, res) => {
   try {
     const [settings, members, numbers, results] = await Promise.all([
@@ -208,23 +265,28 @@ app.get("/api/admin", requireAdmin, async (req, res) => {
       getData("results")
     ]);
 
-    res.json({ settings, members, numbers, results });
+    res.json({
+      settings,
+      members: members || [],
+      numbers: numbers || [],
+      results: results || []
+    });
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: "Could not load admin data" });
   }
 });
 
-// Save general settings
+// Save settings
 app.put("/api/settings", requireAdmin, async (req, res) => {
   try {
-    const old = await getData("settings");
+    const old = await getData("settings") || {};
     const body = req.body || {};
 
     const settings = {
       websiteName: cleanText(body.websiteName, 100) || old.websiteName,
-      logo: old.logo,
-      qrCode: old.qrCode,
+      logo: old.logo || "",
+      qrCode: old.qrCode || "",
       whatsapp: cleanText(body.whatsapp, 30),
       notice: cleanText(body.notice, 500)
     };
@@ -237,7 +299,7 @@ app.put("/api/settings", requireAdmin, async (req, res) => {
   }
 });
 
-// Upload or change logo / QR image
+// Upload or change logo / QR
 app.put("/api/image/:type", requireAdmin, async (req, res) => {
   try {
     const type = req.params.type;
@@ -247,17 +309,16 @@ app.put("/api/image/:type", requireAdmin, async (req, res) => {
     }
 
     const image = req.body?.image;
-
     if (!validImage(image)) {
       return res.status(400).json({
-        message: "Upload a valid PNG, JPG, WEBP or GIF image under 6 MB"
+        message: "Upload a valid image under 8 MB"
       });
     }
 
     const settings = await getData("settings");
     settings[type] = image;
-
     await saveData("settings", settings);
+
     res.json({ success: true });
   } catch (error) {
     console.error(error);
@@ -275,8 +336,8 @@ app.delete("/api/image/:type", requireAdmin, async (req, res) => {
 
     const settings = await getData("settings");
     settings[type] = "";
-
     await saveData("settings", settings);
+
     res.json({ success: true });
   } catch (error) {
     console.error(error);
@@ -287,24 +348,47 @@ app.delete("/api/image/:type", requireAdmin, async (req, res) => {
 // Add member
 app.post("/api/members", requireAdmin, async (req, res) => {
   try {
-    const members = await getData("members");
+    const members = await getData("members") || [];
+    const body = req.body || {};
 
-    const name = cleanText(req.body?.name, 100);
-    const details = cleanText(req.body?.details, 1000);
-    const date = cleanText(req.body?.date, 20);
+    const name = cleanText(body.name, 100);
+    const memberId = cleanText(body.memberId, 50);
+    const ticketNumber = cleanText(body.ticketNumber, 50);
+    const mobile = cleanText(body.mobile, 30);
+    const registrationDate = cleanText(body.registrationDate || body.date, 30);
+    const prizeAmount = cleanText(body.prizeAmount, 50);
+    const prizeDetails = cleanText(body.prizeDetails, 500);
+    const photo = body.photo || "";
 
-    if (!name || !details || !date) {
+    if (!name || !memberId || !ticketNumber || !registrationDate) {
       return res.status(400).json({
-        message: "Name, details and date are required"
+        message: "Name, Member ID, Ticket Number and Registration Date are required."
       });
+    }
+
+    if (members.some(m =>
+      normalizeTicket(m.ticketNumber) === normalizeTicket(ticketNumber)
+    )) {
+      return res.status(409).json({
+        message: "This ticket number is already registered."
+      });
+    }
+
+    if (photo && !validImage(photo)) {
+      return res.status(400).json({ message: "Invalid member photo." });
     }
 
     const member = {
       id: crypto.randomUUID(),
       name,
-      details,
-      date,
-      verified: false
+      memberId,
+      ticketNumber,
+      mobile,
+      photo,
+      registrationDate,
+      prizeAmount,
+      prizeDetails,
+      verified: body.verified === true
     };
 
     members.push(member);
@@ -317,17 +401,56 @@ app.post("/api/members", requireAdmin, async (req, res) => {
   }
 });
 
-// Verify / unverify member
+// Edit member and Verified / Unverified status
 app.patch("/api/members/:id", requireAdmin, async (req, res) => {
   try {
-    const members = await getData("members");
+    const members = await getData("members") || [];
     const member = members.find(m => m.id === req.params.id);
 
     if (!member) {
       return res.status(404).json({ message: "Member not found" });
     }
 
-    member.verified = req.body?.verified === true;
+    const body = req.body || {};
+
+    if (body.name !== undefined) member.name = cleanText(body.name, 100);
+    if (body.memberId !== undefined) member.memberId = cleanText(body.memberId, 50);
+    if (body.ticketNumber !== undefined) {
+      const newTicket = normalizeTicket(body.ticketNumber);
+      const duplicate = members.some(m =>
+        m.id !== member.id &&
+        normalizeTicket(m.ticketNumber) === newTicket
+      );
+
+      if (duplicate) {
+        return res.status(409).json({
+          message: "This ticket number is already registered."
+        });
+      }
+      member.ticketNumber = cleanText(body.ticketNumber, 50);
+    }
+
+    if (body.mobile !== undefined) member.mobile = cleanText(body.mobile, 30);
+    if (body.registrationDate !== undefined) {
+      member.registrationDate = cleanText(body.registrationDate, 30);
+    }
+    if (body.prizeAmount !== undefined) {
+      member.prizeAmount = cleanText(body.prizeAmount, 50);
+    }
+    if (body.prizeDetails !== undefined) {
+      member.prizeDetails = cleanText(body.prizeDetails, 500);
+    }
+
+    if (body.photo !== undefined) {
+      if (body.photo && !validImage(body.photo)) {
+        return res.status(400).json({ message: "Invalid member photo." });
+      }
+      member.photo = body.photo;
+    }
+
+    if (body.verified !== undefined) {
+      member.verified = body.verified === true;
+    }
 
     await saveData("members", members);
     res.json({ success: true, member });
@@ -337,12 +460,14 @@ app.patch("/api/members/:id", requireAdmin, async (req, res) => {
   }
 });
 
+// Delete member
 app.delete("/api/members/:id", requireAdmin, async (req, res) => {
   try {
-    const members = await getData("members");
-    const updated = members.filter(m => m.id !== req.params.id);
-
-    await saveData("members", updated);
+    const members = await getData("members") || [];
+    await saveData(
+      "members",
+      members.filter(m => m.id !== req.params.id)
+    );
     res.json({ success: true });
   } catch (error) {
     console.error(error);
@@ -353,7 +478,7 @@ app.delete("/api/members/:id", requireAdmin, async (req, res) => {
 // Add lottery number
 app.post("/api/numbers", requireAdmin, async (req, res) => {
   try {
-    const numbers = await getData("numbers");
+    const numbers = await getData("numbers") || [];
     const number = cleanText(req.body?.number, 30);
     const title = cleanText(req.body?.title, 100);
     const date = cleanText(req.body?.date, 20);
@@ -364,13 +489,7 @@ app.post("/api/numbers", requireAdmin, async (req, res) => {
       });
     }
 
-    const item = {
-      id: crypto.randomUUID(),
-      number,
-      title,
-      date
-    };
-
+    const item = { id: crypto.randomUUID(), number, title, date };
     numbers.unshift(item);
     await saveData("numbers", numbers);
 
@@ -383,11 +502,8 @@ app.post("/api/numbers", requireAdmin, async (req, res) => {
 
 app.delete("/api/numbers/:id", requireAdmin, async (req, res) => {
   try {
-    const numbers = await getData("numbers");
-    await saveData(
-      "numbers",
-      numbers.filter(n => n.id !== req.params.id)
-    );
+    const numbers = await getData("numbers") || [];
+    await saveData("numbers", numbers.filter(n => n.id !== req.params.id));
     res.json({ success: true });
   } catch (error) {
     console.error(error);
@@ -395,11 +511,10 @@ app.delete("/api/numbers/:id", requireAdmin, async (req, res) => {
   }
 });
 
-// Add confirmed winning result
+// Add result
 app.post("/api/results", requireAdmin, async (req, res) => {
   try {
-    const results = await getData("results");
-
+    const results = await getData("results") || [];
     const title = cleanText(req.body?.title, 100);
     const number = cleanText(req.body?.number, 30);
     const date = cleanText(req.body?.date, 20);
@@ -431,45 +546,12 @@ app.post("/api/results", requireAdmin, async (req, res) => {
 
 app.delete("/api/results/:id", requireAdmin, async (req, res) => {
   try {
-    const results = await getData("results");
-    await saveData(
-      "results",
-      results.filter(r => r.id !== req.params.id)
-    );
+    const results = await getData("results") || [];
+    await saveData("results", results.filter(r => r.id !== req.params.id));
     res.json({ success: true });
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: "Result could not be deleted" });
-  }
-});
-
-// Ticket check against published result numbers only
-app.get("/api/ticket-check", async (req, res) => {
-  const ticket = cleanText(req.query.number, 30);
-
-  if (!ticket) {
-    return res.status(400).json({ message: "Enter a ticket number" });
-  }
-
-  try {
-    const results = await getData("results");
-    const match = results.find(r => r.number === ticket);
-
-    if (match) {
-      return res.json({
-        found: true,
-        message: "This number matches a published result. Verify with the official result.",
-        result: match
-      });
-    }
-
-    res.json({
-      found: false,
-      message: "No matching published result found. Please check the official result."
-    });
-  } catch (error) {
-    console.error(error);
-    res.status(500).json({ message: "Ticket check is unavailable" });
   }
 });
 
