@@ -1,7 +1,7 @@
 
 const $ = (id) => document.getElementById(id);
 
-const safe = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
+const safe = (value) => String(value ?? "").replace(/[&<>"']/g, char => ({
   "&": "&amp;",
   "<": "&lt;",
   ">": "&gt;",
@@ -9,21 +9,29 @@ const safe = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
   "'": "&#39;"
 }[char]));
 
-const money = (value) => {
-  if (value === null || value === undefined || value === "") return "Not specified";
-  return safe(value);
-};
+const money = (value) =>
+  value === null || value === undefined || value === ""
+    ? "Not specified"
+    : safe(value);
 
 async function api(url) {
-  const response = await fetch(url, { headers: { Accept: "application/json" } });
+  const response = await fetch(url, {
+    headers: { Accept: "application/json" }
+  });
+
   const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(data.message || "Unable to load information.");
+
+  if (!response.ok) {
+    throw new Error(data.message || "Unable to load information.");
+  }
+
   return data;
 }
 
 function setMessage(id, message, success = false) {
   const element = $(id);
   if (!element) return;
+
   element.textContent = message;
   element.style.color = success ? "#14753a" : "#b13b32";
 }
@@ -35,23 +43,33 @@ function renderSettings(settings = {}) {
   if ($("footerSiteName")) $("footerSiteName").textContent = name;
 
   const logo = $("logoLetter");
+
   if (logo) {
     if (settings.logo) {
-      logo.innerHTML = `<img src="${safe(settings.logo)}" alt="Website Logo">`;
+      const img = document.createElement("img");
+      img.src = settings.logo;
+      img.alt = "Website Logo";
+      img.style.width = "100%";
+      img.style.height = "100%";
+      img.style.objectFit = "contain";
+      logo.replaceChildren(img);
     } else {
       logo.textContent = "KL";
     }
   }
 
-  const notice = $("websiteNotice");
-  if (notice && settings.notice) notice.textContent = settings.notice;
+  if ($("websiteNotice")) {
+    $("websiteNotice").textContent = settings.notice || "";
+  }
 
   const whatsapp = $("whatsappLink");
+
   if (whatsapp) {
     const number = String(settings.whatsapp || "").replace(/\D/g, "");
+
     if (number) {
       whatsapp.href = `https://wa.me/${number}`;
-      whatsapp.style.display = "inline-flex";
+      whatsapp.style.display = "flex";
     } else {
       whatsapp.style.display = "none";
     }
@@ -78,7 +96,8 @@ function renderMembers(members = []) {
   const verified = members.filter(member => member.verified === true);
 
   if (!verified.length) {
-    container.innerHTML = '<p class="loading-text">No verified members available.</p>';
+    container.innerHTML =
+      '<p class="loading-text">No verified members available.</p>';
     return;
   }
 
@@ -91,7 +110,9 @@ function renderMembers(members = []) {
       <span class="verified-badge">✓ VERIFIED MEMBER</span>
       <p>Member ID: ${safe(member.memberId || "-")}</p>
       <p>Ticket Number: ${safe(member.ticketNumber || "-")}</p>
-      ${member.registrationDate ? `<p>Registered: ${safe(member.registrationDate)}</p>` : ""}
+      ${member.registrationDate
+        ? `<p>Registered: ${safe(member.registrationDate)}</p>`
+        : ""}
       ${member.prizeAmount
         ? `<span class="winning-prize">Prize: ${money(member.prizeAmount)}</span>`
         : ""}
@@ -107,7 +128,8 @@ function renderResults(results = []) {
   if (!container) return;
 
   if (!results.length) {
-    container.innerHTML = '<p class="loading-text">No results published yet.</p>';
+    container.innerHTML =
+      '<p class="loading-text">No results published yet.</p>';
     return;
   }
 
@@ -126,7 +148,8 @@ function renderNumbers(numbers = []) {
   if (!container) return;
 
   if (!numbers.length) {
-    container.innerHTML = '<p class="loading-text">No archived numbers available.</p>';
+    container.innerHTML =
+      '<p class="loading-text">No archived numbers available.</p>';
     return;
   }
 
@@ -150,14 +173,12 @@ async function loadWebsite() {
   } catch (error) {
     console.error("Website loading error:", error);
 
-    if ($("verifiedMembers")) {
-      $("verifiedMembers").innerHTML =
-        '<p class="loading-text">Unable to load members. Please try again later.</p>';
-    }
-    if ($("latestResults")) {
-      $("latestResults").innerHTML =
-        '<p class="loading-text">Unable to load results.</p>';
-    }
+    ["verifiedMembers", "latestResults", "lotteryNumbers"].forEach(id => {
+      if ($(id)) {
+        $(id).innerHTML =
+          '<p class="loading-text">Unable to load information. Please try again later.</p>';
+      }
+    });
   }
 }
 
@@ -166,12 +187,17 @@ async function checkTicket() {
   const mobile = $("mobileNumber")?.value.trim() || "";
 
   if (!ticket || !mobile) {
-    setMessage("ticketMessage", "Please enter both ticket number and registered mobile number.");
+    setMessage(
+      "ticketMessage",
+      "Please enter both ticket number and registered mobile number."
+    );
+
     if ($("ticketProfile")) $("ticketProfile").hidden = true;
     return;
   }
 
   const button = $("checkTicketBtn");
+
   if (button) {
     button.disabled = true;
     button.textContent = "CHECKING...";
@@ -182,12 +208,12 @@ async function checkTicket() {
   try {
     const params = new URLSearchParams({
       number: ticket,
-      mobile: mobile
+      mobile
     });
 
     const data = await api(`/api/ticket-check?${params.toString()}`);
 
-    if (!data.found || !data.member) {
+    if (!data.found || !data.member || data.member.verified !== true) {
       throw new Error(data.message || "No verified member found.");
     }
 
@@ -198,9 +224,11 @@ async function checkTicket() {
     $("profileTicket").textContent = member.ticketNumber || "-";
     $("profileDate").textContent = member.registrationDate || "-";
     $("profilePrize").textContent = member.prizeAmount || "Not specified";
-    $("profilePrizeDetails").textContent = member.prizeDetails || "Not specified";
+    $("profilePrizeDetails").textContent =
+      member.prizeDetails || "Not specified";
 
     const photo = $("profilePhoto");
+
     if (member.photo) {
       photo.src = member.photo;
       photo.style.display = "block";
@@ -210,12 +238,18 @@ async function checkTicket() {
     }
 
     $("ticketProfile").hidden = false;
-    setMessage("ticketMessage", "Verified member record found.", true);
+
+    setMessage(
+      "ticketMessage",
+      "Verified member record found.",
+      true
+    );
 
     $("ticketProfile").scrollIntoView({
       behavior: "smooth",
       block: "center"
     });
+
   } catch (error) {
     if ($("ticketProfile")) $("ticketProfile").hidden = true;
     setMessage("ticketMessage", error.message || "Verification failed.");
