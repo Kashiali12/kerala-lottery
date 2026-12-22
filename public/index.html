@@ -4,165 +4,136 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#075c3b">
-  <meta name="description" content="Independent Kerala Lottery information portal.">
-  <title>Kerala Lottery Information</title>
+  <meta name="theme-color" content="#103d2d">
+  <meta name="description" content="Independent Kerala Lottery Member Verification Portal">
+  <title>Kerala Lottery - Member Verification</title>
   <link rel="stylesheet" href="/style.css">
 </head>
+
 <body>
 
-<header class="site-header">
-  <div class="container nav-wrap">
-    <a class="brand" href="/">
-      <img id="siteLogo" src="" alt="Website Logo" hidden>
-      <span id="logoLetter" class="logo-letter">KL</span>
-      <span class="brand-name">
-        <strong id="siteTitle">Kerala Lottery Information</strong>
-        <small>Independent Information Portal</small>
-      </span>
-    </a>
-
-    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
-
-    <nav id="mainNav">
-      <a href="#home">Home</a>
-      <a href="#numbers">Lottery Numbers</a>
-      <a href="#ticket">Ticket Check</a>
-      <a href="#results">Winning Results</a>
-      <a href="#members">Members</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </div>
-</header>
-
-<main>
-  <section class="hero" id="home">
-    <div class="container hero-content">
-      <span class="eyebrow">WELCOME TO OUR INFORMATION PORTAL</span>
-      <h1>Kerala Lottery<br><span>Information & Updates</span></h1>
-      <p>Find lottery information, published numbers and verified updates in one place.</p>
-      <div class="hero-actions">
-        <a href="#results" class="btn btn-primary">View Results</a>
-        <a href="#ticket" class="btn btn-outline">Check Ticket</a>
-      </div>
-      <p class="disclaimer" id="notice">
-        Independent information portal. Not an official Government website.
-      </p>
-    </div>
-  </section>
-
-  <section class="container quick-links">
-    <a href="#numbers" class="quick-card">
-      <span class="quick-icon">🎟️</span>
-      <strong>Lottery Numbers</strong>
-      <small>Latest published numbers</small>
-    </a>
-    <a href="#ticket" class="quick-card">
-      <span class="quick-icon">🔎</span>
-      <strong>Ticket Check</strong>
-      <small>Check against published results</small>
-    </a>
-    <a href="#results" class="quick-card">
-      <span class="quick-icon">🏆</span>
-      <strong>Winning Results</strong>
-      <small>Published result information</small>
-    </a>
-    <a href="#members" class="quick-card">
-      <span class="quick-icon">👥</span>
-      <strong>Members</strong>
-      <small>Verified member directory</small>
-    </a>
-  </section>
-
-  <section class="section container" id="ticket">
-    <div class="section-heading">
-      <span class="eyebrow">TICKET INFORMATION</span>
-      <h2>Check Your Ticket</h2>
-      <p>Enter your number to compare it with results published on this website.</p>
-    </div>
-
-    <div class="ticket-box">
-      <form id="ticketForm">
-        <label for="ticketNumber">Enter Ticket Number</label>
-        <div class="ticket-input-row">
-          <input id="ticketNumber" type="text" maxlength="30"
-            placeholder="Enter your ticket number" required>
-          <button class="btn btn-primary" type="submit">Check Now</button>
+  <header class="main-header">
+    <div class="header-inner">
+      <a href="/" class="brand">
+        <div class="brand-logo" id="logoLetter">KL</div>
+        <div class="brand-text">
+          <h1 id="siteName">KERALA LOTTERY</h1>
+          <p>MEMBER VERIFICATION PORTAL</p>
         </div>
-      </form>
-      <div id="ticketMessage" class="message" aria-live="polite"></div>
-      <small>For final confirmation, always check the official Kerala Lottery result.</small>
-    </div>
-  </section>
+      </a>
 
-  <section class="section section-light" id="numbers">
-    <div class="container">
+      <a href="#" id="headerWhatsApp" class="whatsapp-top" target="_blank" rel="noopener">
+        CONTACT ON WHATSAPP
+      </a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- WhatsApp Contact -->
+    <section class="whatsapp-section">
+      <a href="#" id="whatsappLink" class="whatsapp-circle-link"
+         target="_blank" rel="noopener">
+        <span class="whatsapp-circle">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path fill="currentColor" d="M16 .8A15.1 15.1 0 0 0 3.1 23.7L1 31l7.5-2A15.1 15.1 0 1 0 16 .8zm0 27.4c-2.3 0-4.5-.6-6.4-1.8l-.5-.3-4.4 1.2 1.2-4.3-.3-.5A12.3 12.3 0 1 1 16 28.2zm6.8-9.2c-.4-.2-2.2-1.1-2.5-1.2-.4-.1-.6-.2-.9.2-.2.4-1 1.2-1.2 1.5-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.7.1-.2 0-.5 0-.7-.1-.2-.9-2.1-1.2-2.8-.3-.7-.6-.6-.9-.6h-.7c-.2 0-.7.1-1.1.5-.4.4-1.4 1.3-1.4 3.1s1.4 3.6 1.6 3.9c.2.2 2.7 4.1 6.5 5.7.9.4 1.6.6 2.1.7.9.3 1.7.2 2.3.1.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5z"/>
+          </svg>
+        </span>
+        <span class="whatsapp-caption">CONTACT ON WHATSAPP</span>
+      </a>
+    </section>
+
+    <!-- Hero -->
+    <section class="hero-section">
+      <div class="hero-content">
+        <span class="small-label">MEMBER INFORMATION SYSTEM</span>
+        <h2>CHECK YOUR MEMBER STATUS</h2>
+        <p>Enter your registered ticket number to check your member verification details.</p>
+
+        <div class="ticket-card">
+          <label for="ticketNumber">ENTER TICKET NUMBER</label>
+          <input
+            type="text"
+            id="ticketNumber"
+            placeholder="Enter your ticket number"
+            autocomplete="off"
+          >
+          <button type="button" id="checkTicketBtn">
+            CHECK YOUR TICKET <span>→</span>
+          </button>
+          <p id="ticketMessage" class="ticket-message" aria-live="polite"></p>
+        </div>
+
+        <!-- Ticket profile result -->
+        <div id="ticketProfile" class="ticket-profile" hidden>
+          <div class="profile-heading">
+            <h3>MEMBER PROFILE</h3>
+            <span class="verified-badge">✓ VERIFIED</span>
+          </div>
+          <img id="profilePhoto" src="" alt="Member Photo">
+          <h3 id="profileName"></h3>
+          <div class="profile-details">
+            <p><strong>Member ID:</strong> <span id="profileMemberId"></span></p>
+            <p><strong>Ticket Number:</strong> <span id="profileTicket"></span></p>
+            <p><strong>Registration Date:</strong> <span id="profileDate"></span></p>
+            <p><strong>Prize Amount:</strong> <span id="profilePrize"></span></p>
+            <p><strong>Prize Details:</strong> <span id="profilePrizeDetails"></span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verified Members -->
+    <section class="members-section">
       <div class="section-heading">
-        <span class="eyebrow">LATEST UPDATES</span>
-        <h2>Lottery Numbers</h2>
-        <p>Numbers published by the website administrator.</p>
+        <span class="small-label">OUR REGISTERED MEMBERS</span>
+        <h2>VERIFIED MEMBERS</h2>
+        <p>Only members verified by the website administrator are displayed here.</p>
       </div>
-      <div id="numbersList" class="cards-grid">
-        <p class="empty-state">No lottery numbers published yet.</p>
+
+      <div id="verifiedMembers" class="members-grid">
+        <p class="loading-text">Loading verified members...</p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section container" id="results">
-    <div class="section-heading">
-      <span class="eyebrow">RESULT INFORMATION</span>
-      <h2>Winning Results</h2>
-      <p>Only results entered by the administrator are displayed here.</p>
-    </div>
-    <div id="resultsList" class="cards-grid">
-      <p class="empty-state">No confirmed results published yet.</p>
-    </div>
-  </section>
-
-  <section class="section section-light" id="members">
-    <div class="container">
+    <!-- Lottery Results -->
+    <section class="results-section">
       <div class="section-heading">
-        <span class="eyebrow">OUR DIRECTORY</span>
-        <h2>Verified Members</h2>
-        <p>Members marked as verified by the administrator.</p>
+        <span class="small-label">LATEST UPDATES</span>
+        <h2>LATEST LOTTERY RESULTS</h2>
+        <p>Results and information entered by the website administrator.</p>
       </div>
-      <div id="membersList" class="cards-grid">
-        <p class="empty-state">No verified members available yet.</p>
+
+      <div id="latestResults" class="results-grid">
+        <p class="loading-text">Loading results...</p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section container" id="contact">
-    <div class="contact-panel">
-      <div>
-        <span class="eyebrow">GET IN TOUCH</span>
-        <h2>Contact Us on WhatsApp</h2>
-        <p>For general information and website enquiries.</p>
+    <!-- Lottery Numbers -->
+    <section class="numbers-section">
+      <div class="section-heading">
+        <h2>LOTTERY NUMBER ARCHIVE</h2>
       </div>
-      <a id="whatsappLink" class="btn btn-whatsapp" href="#" hidden
-         target="_blank" rel="noopener">WhatsApp Contact</a>
-    </div>
-  </section>
+      <div id="lotteryNumbers" class="numbers-list">
+        <p class="loading-text">Loading numbers...</p>
+      </div>
+    </section>
 
-  <section class="section container qr-section" id="qrSection" hidden>
-    <div class="section-heading">
-      <h2>QR Information</h2>
-      <p>QR image provided by the website administrator.</p>
-    </div>
-    <img id="publicQR" alt="QR Code" class="public-qr">
-  </section>
-</main>
+  </main>
 
-<footer class="site-footer">
-  <div class="container footer-content">
-    <strong>Kerala Lottery Information</strong>
-    <p>Independent information portal. Not affiliated with the Government of Kerala.</p>
-    <p>Always verify lottery information through official sources.</p>
-    <a href="/admin.html" class="admin-link">Admin Login</a>
-    <small>© <span id="currentYear"></span> Kerala Lottery Information</small>
-  </div>
-</footer>
+  <footer class="main-footer">
+    <h3 id="footerSiteName">KERALA LOTTERY</h3>
+    <p>Independent Information Portal</p>
+    <p class="disclaimer">
+      This is an independent website and is not affiliated with or operated
+      by the Government of Kerala. Member verification confirms only records
+      maintained on this website. It does not confirm official lottery ticket
+      authenticity or prize eligibility.
+    </p>
+    <p>© <span id="currentYear"></span> All Rights Reserved.</p>
+    <a href="/admin.html" class="admin-link">Admin Panel</a>
+  </footer>
 
-<script src="/app.js"></script>
+  <script src="/app.js"></script>
 </body>
 </html>
