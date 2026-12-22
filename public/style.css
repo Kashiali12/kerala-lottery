@@ -1,15 +1,16 @@
 
 :root {
-  --green: #063d2b;
-  --deep: #031f18;
-  --green-light: #0c5940;
-  --gold: #e8bd58;
-  --gold-light: #ffe39a;
+  --green: #103d2d;
+  --green-dark: #08291e;
+  --green-light: #1d6045;
+  --gold: #d8b45c;
+  --gold-light: #f2d991;
+  --cream: #f7f5ed;
   --white: #ffffff;
-  --muted: #b8c9c0;
-  --card: #0b3025;
-  --border: rgba(232,189,88,.28);
-  --shadow: 0 12px 35px rgba(0,0,0,.28);
+  --text: #25352d;
+  --muted: #718078;
+  --border: #e6e9e3;
+  --shadow: 0 12px 35px rgba(9, 43, 29, .09);
 }
 
 * {
@@ -23,9 +24,9 @@ html {
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background: var(--deep);
-  color: var(--white);
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--cream);
+  color: var(--text);
   line-height: 1.6;
 }
 
@@ -37,386 +38,503 @@ button {
   cursor: pointer;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
 img {
   max-width: 100%;
 }
 
-header, .site-header {
-  background: linear-gradient(135deg, #05291e, #0b5139);
-  border-bottom: 1px solid var(--border);
-  padding: 16px 5%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  position: relative;
-  z-index: 5;
+.main-header {
+  background: var(--green-dark);
+  border-bottom: 3px solid var(--gold);
+  padding: 15px 5%;
 }
 
-.logo-area, .brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+.header-inner {
+  max-width: 1180px;
+  margin: auto;
 }
 
-#logoLetter {
-  width: 52px;
-  height: 52px;
-  display: grid;
-  place-items: center;
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: white;
+  text-decoration: none;
+}
+
+.brand-logo {
+  width: 54px;
+  height: 54px;
   border: 2px solid var(--gold);
   border-radius: 50%;
-  color: var(--gold);
-  font-size: 23px;
-  font-weight: 900;
-}
-
-#siteName {
+  display: grid;
+  place-items: center;
   color: var(--gold-light);
   font-size: 21px;
-  font-weight: 800;
+  font-weight: 900;
+  overflow: hidden;
+  background: rgba(255,255,255,.08);
+  flex-shrink: 0;
 }
 
-#menuButton {
-  background: transparent;
-  color: var(--gold);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 9px 13px;
-  font-size: 23px;
+.brand-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-#sidePanel {
-  position: fixed;
-  z-index: 20;
-  top: 0;
-  right: -290px;
-  width: 270px;
-  height: 100vh;
-  padding: 75px 22px 25px;
-  background: #05291e;
-  border-left: 1px solid var(--gold);
-  box-shadow: var(--shadow);
-  transition: right .3s ease;
-}
-
-#sidePanel.open,
-#sidePanel.active {
-  right: 0;
-}
-
-#sidePanel a {
-  display: block;
-  padding: 13px;
-  margin-bottom: 8px;
-  color: var(--white);
-  border-bottom: 1px solid var(--border);
-}
-
-main {
-  width: min(1150px, 92%);
-  margin: 28px auto;
-}
-
-section {
-  margin-bottom: 28px;
-}
-
-h1, h2, h3 {
+.brand-text h1 {
   color: var(--gold-light);
+  font-size: 21px;
+  letter-spacing: 1.5px;
   line-height: 1.3;
 }
 
-h1 {
-  font-size: clamp(25px, 5vw, 38px);
+.brand-text p {
+  color: #d4e1d9;
+  font-size: 10px;
+  letter-spacing: 2px;
 }
 
-h2 {
-  font-size: 24px;
-  margin-bottom: 17px;
+.whatsapp-section {
+  display: flex;
+  justify-content: center;
+  padding: 18px 12px 5px;
 }
 
-h3 {
-  font-size: 19px;
+.whatsapp-circle-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--green);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .7px;
 }
 
-p {
-  color: var(--muted);
+.whatsapp-circle {
+  width: 37px;
+  height: 37px;
+  border-radius: 50%;
+  background: #20c66a;
+  color: white;
+  display: grid;
+  place-items: center;
 }
 
-.card, .ticket-card, .winner-card, .result-card,
-.qr-card, .profile-card, .archive-card {
-  background: linear-gradient(145deg, #0c3b2c, #06271e);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 22px;
-  box-shadow: var(--shadow);
+.whatsapp-circle svg {
+  width: 23px;
+  height: 23px;
+}
+
+.hero-section {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(216,180,92,.12), transparent 28%),
+    linear-gradient(135deg, var(--green-dark), var(--green));
+  padding: 55px 18px 65px;
+  color: white;
+}
+
+.hero-content {
+  max-width: 720px;
+  margin: auto;
+  text-align: center;
+}
+
+.small-label {
+  display: inline-block;
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.hero-content h2 {
+  color: white;
+  font-size: clamp(25px, 5vw, 39px);
+  line-height: 1.25;
+  margin: 12px 0;
+}
+
+.hero-content > p {
+  color: #d7e5dc;
+  font-size: 14px;
 }
 
 .ticket-card {
-  max-width: 760px;
-  margin: 25px auto;
-  text-align: center;
+  max-width: 480px;
+  margin: 28px auto 0;
   padding: 28px;
-}
-
-.ticket-card h2 {
-  font-size: 27px;
-}
-
-input {
-  width: 100%;
-  background: #031f18;
-  color: white;
-  border: 1px solid var(--border);
-  border-radius: 11px;
-  padding: 14px;
-  margin: 9px 0;
-  outline: none;
-}
-
-input:focus {
-  border-color: var(--gold);
-}
-
-button, .primary-button {
-  background: linear-gradient(135deg, #e8bd58, #bd8b2f);
-  color: #172318;
-  border: none;
-  border-radius: 11px;
-  padding: 13px 22px;
-  font-weight: 800;
-}
-
-button:hover {
-  filter: brightness(1.08);
-}
-
-#checkTicketBtn {
-  width: 100%;
-  margin-top: 10px;
-}
-
-#ticketMessage, #qrMessage {
-  margin-top: 12px;
-}
-
-#ticketProfile {
-  margin-top: 20px;
-}
-
-#profilePhoto {
-  width: 115px;
-  height: 115px;
-  object-fit: cover;
-  border-radius: 50%;
-  border: 3px solid var(--gold);
-}
-
-#profilePrize {
-  color: var(--gold-light);
-  font-size: 27px;
-  font-weight: 900;
-}
-
-#membersGrid, #verifiedMembers,
-#latestResultsGrid, #latestResults {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
-  gap: 18px;
-}
-
-.winner-card {
-  text-align: center;
-  overflow: hidden;
-}
-
-.winner-card img,
-.member-photo {
-  width: 125px;
-  height: 125px;
-  object-fit: cover;
-  border-radius: 50%;
-  border: 3px solid var(--gold);
-  margin: 0 auto 12px;
-  display: block;
-}
-
-.winner-card h3 {
-  margin: 8px 0;
-}
-
-.verified-badge {
-  display: inline-block;
-  background: #125b3e;
-  border: 1px solid #5bd49a;
-  color: #a8ffd0;
-  border-radius: 30px;
-  padding: 4px 13px;
-  font-size: 12px;
-  font-weight: bold;
-  margin: 7px 0;
-}
-
-.winning-prize {
-  margin-top: 13px;
-  padding: 13px;
-  background: rgba(232,189,88,.1);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-}
-
-.winning-prize strong {
-  display: block;
-  color: var(--gold-light);
-  font-size: 23px;
-}
-
-.winning-prize span {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-#latestResultsGrid > *,
-#latestResults > *,
-#lotteryNumbers > * {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 17px;
-  margin-bottom: 12px;
-}
-
-#lotteryNumbers {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 12px;
-}
-
-#qrCard {
-  text-align: center;
-}
-
-#publicQrCode {
-  display: block;
-  max-width: 240px;
-  width: 100%;
-  max-height: 260px;
-  object-fit: contain;
-  margin: 15px auto;
-  border-radius: 12px;
   background: white;
-  padding: 8px;
+  color: var(--text);
+  border-radius: 17px;
+  box-shadow: 0 18px 45px rgba(0,0,0,.2);
+  text-align: left;
 }
 
-.whatsapp-contact {
-  text-align: center;
-  margin: 25px auto;
-}
-
-#whatsappLink {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 62px;
-  height: 62px;
-  border-radius: 50%;
-  background: #20c56b;
-  color: white;
-  font-size: 32px;
-  border: 2px solid white;
-  box-shadow: 0 5px 18px rgba(0,0,0,.3);
-}
-
-.whatsapp-caption {
+.ticket-card label {
   display: block;
-  color: var(--gold-light);
-  font-weight: bold;
-  margin-top: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin: 12px 0 7px;
+  color: var(--green);
+}
+
+.ticket-card input {
+  width: 100%;
+  border: 1px solid #dce4dc;
+  background: #fbfcfa;
+  border-radius: 9px;
+  padding: 14px;
+  outline: none;
+  color: var(--text);
+}
+
+.ticket-card input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(216,180,92,.15);
+}
+
+.ticket-card button {
+  width: 100%;
+  border: 0;
+  border-radius: 9px;
+  padding: 15px;
+  margin-top: 20px;
+  background: linear-gradient(100deg, var(--gold), var(--gold-light));
+  color: var(--green-dark);
+  font-weight: 900;
+  letter-spacing: .7px;
+}
+
+.ticket-card button:hover {
+  filter: brightness(1.04);
+}
+
+.ticket-card button span {
+  float: right;
+  font-size: 18px;
+}
+
+.ticket-message {
+  min-height: 20px;
+  margin-top: 12px;
   font-size: 13px;
-}
-
-footer {
-  background: #021811;
-  border-top: 1px solid var(--border);
-  padding: 25px 5%;
   text-align: center;
-  color: var(--muted);
-  margin-top: 40px;
+  color: #b13b32;
 }
 
-#admin-link {
-  color: var(--gold);
+.ticket-profile {
+  background: white;
+  color: var(--text);
+  margin: 25px auto 0;
+  max-width: 480px;
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+  text-align: left;
 }
 
-.hidden {
+.ticket-profile[hidden],
+.qr-section[hidden] {
   display: none !important;
 }
 
-@media (min-width: 700px) {
-  #menuButton {
-    display: none;
-  }
-
-  #sidePanel {
-    position: static;
-    width: auto;
-    height: auto;
-    padding: 0;
-    background: transparent;
-    border: none;
-    box-shadow: none;
-    display: flex;
-    gap: 15px;
-  }
-
-  #sidePanel a {
-    display: inline-block;
-    padding: 8px;
-    margin: 0;
-    border: none;
-  }
+.profile-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 15px;
 }
 
-@media (max-width: 699px) {
-  header, .site-header {
-    padding: 13px 4%;
+.profile-heading h3 {
+  color: var(--green);
+}
+
+.verified-badge {
+  background: #e4f6e9;
+  color: #14753a;
+  padding: 5px 10px;
+  border-radius: 30px;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.ticket-profile > img {
+  display: block;
+  width: 105px;
+  height: 105px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--gold);
+  margin: 10px auto;
+}
+
+.ticket-profile > h3 {
+  text-align: center;
+  color: var(--green);
+  margin-bottom: 15px;
+}
+
+.profile-details {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+
+.profile-details p {
+  padding: 7px 0;
+  border-bottom: 1px solid #f0f1ed;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.profile-details strong {
+  color: var(--green);
+}
+
+.members-section,
+.results-section,
+.numbers-section,
+.qr-section {
+  max-width: 1180px;
+  margin: auto;
+  padding: 55px 18px;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.section-heading h2 {
+  color: var(--green);
+  font-size: clamp(22px, 4vw, 30px);
+  margin: 7px 0;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.members-grid,
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 22px;
+}
+
+.winner-card,
+.member-card,
+.result-card,
+.number-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.winner-card,
+.member-card {
+  text-align: center;
+  padding: 20px;
+}
+
+.winner-card img,
+.member-card img {
+  width: 125px;
+  height: 125px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--gold);
+  margin-bottom: 12px;
+}
+
+.winner-card h3,
+.member-card h3 {
+  color: var(--green);
+  font-size: 18px;
+}
+
+.member-card p,
+.winner-card p {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 5px;
+  overflow-wrap: anywhere;
+}
+
+.winning-prize {
+  display: block;
+  margin-top: 13px;
+  padding: 10px;
+  background: #fff8e6;
+  border-radius: 9px;
+  color: #936b19;
+  font-weight: 900;
+  font-size: 17px;
+}
+
+.winner-card .verified-badge,
+.member-card .verified-badge {
+  display: inline-block;
+  margin-top: 9px;
+}
+
+.result-card {
+  padding: 20px;
+  border-top: 4px solid var(--gold);
+}
+
+.result-card h3 {
+  color: var(--green);
+  font-size: 17px;
+  margin-bottom: 9px;
+}
+
+.result-card p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 5px;
+  overflow-wrap: anywhere;
+}
+
+.result-number {
+  display: block;
+  color: #a37b23;
+  background: #fff8e6;
+  border-radius: 8px;
+  padding: 12px;
+  margin: 10px 0;
+  text-align: center;
+  font-weight: 900;
+  font-size: 20px;
+  letter-spacing: 1px;
+  overflow-wrap: anywhere;
+}
+
+.numbers-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.number-card {
+  padding: 15px;
+  text-align: center;
+}
+
+.number-card h3 {
+  color: var(--green);
+  font-size: 15px;
+}
+
+.number-card p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.qr-section {
+  text-align: center;
+}
+
+.qr-section img {
+  display: block;
+  max-width: 230px;
+  max-height: 230px;
+  width: 100%;
+  object-fit: contain;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+  margin: 20px auto;
+}
+
+.notice-section {
+  background: #e9eee8;
+  padding: 18px;
+  text-align: center;
+  color: #53645a;
+  font-size: 12px;
+}
+
+.main-footer {
+  background: var(--green-dark);
+  color: white;
+  text-align: center;
+  padding: 30px 18px;
+}
+
+.main-footer h3 {
+  color: var(--gold-light);
+  letter-spacing: 1px;
+}
+
+.main-footer p {
+  font-size: 12px;
+  margin-top: 8px;
+  color: #d2ded6;
+}
+
+.main-footer .disclaimer {
+  max-width: 650px;
+  margin: 15px auto;
+  line-height: 1.7;
+}
+
+.main-footer a {
+  display: inline-block;
+  color: var(--gold-light);
+  margin-top: 12px;
+  font-size: 12px;
+}
+
+.loading-text {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 25px;
+  color: var(--muted);
+}
+
+@media (max-width: 600px) {
+  .main-header {
+    padding: 12px 16px;
   }
 
-  #siteName {
+  .brand-logo {
+    width: 47px;
+    height: 47px;
+  }
+
+  .brand-text h1 {
     font-size: 17px;
   }
 
-  #logoLetter {
-    width: 44px;
-    height: 44px;
-    font-size: 19px;
+  .brand-text p {
+    font-size: 8px;
   }
 
-  main {
-    width: 92%;
-    margin: 20px auto;
+  .hero-section {
+    padding: 42px 14px 48px;
   }
 
-  h2 {
-    font-size: 21px;
+  .ticket-card {
+    padding: 20px 16px;
   }
 
-  .ticket-card, .card, .qr-card {
-    padding: 17px;
+  .members-section,
+  .results-section,
+  .numbers-section,
+  .qr-section {
+    padding: 40px 14px;
   }
 
-  #membersGrid, #verifiedMembers,
-  #latestResultsGrid, #latestResults {
+  .members-grid,
+  .results-grid {
     grid-template-columns: 1fr;
-  }
-
-  .winner-card {
-    padding: 20px;
   }
 }
